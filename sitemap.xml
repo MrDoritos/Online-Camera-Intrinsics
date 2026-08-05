@@ -3,19 +3,19 @@
 	xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 	<url>
 		<loc>https://iansweb.org/</loc>
-		<lastmod>2025-10-08</lastmod>
+		<lastmod>2026-08-05</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
 	<url>
 		<loc>https://iansweb.org/about/</loc>
-		<lastmod>2025-07-02</lastmod>
+		<lastmod>2026-08-05</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
 	<url>
 		<loc>https://iansweb.org/calculator/</loc>
-		<lastmod>2025-07-02</lastmod>
+		<lastmod>2026-03-09</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
@@ -32,14 +32,20 @@
 		<priority>0.5</priority>
 	</url>
 	<url>
+		<loc>https://iansweb.org/essays/ai-has-only-a-specific-role-in-linux-kernel-development/</loc>
+		<lastmod>2026-08-05</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.5</priority>
+	</url>
+	<url>
 		<loc>https://iansweb.org/log/</loc>
-		<lastmod>2025-07-02</lastmod>
+		<lastmod>2026-03-09</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
 	<url>
 		<loc>https://iansweb.org/parameters/</loc>
-		<lastmod>2025-10-08</lastmod>
+		<lastmod>2026-08-05</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
@@ -51,19 +57,19 @@
 	</url>
 	<url>
 		<loc>https://iansweb.org/rig/</loc>
-		<lastmod>2025-09-18</lastmod>
+		<lastmod>2025-10-01</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
 	<url>
 		<loc>https://iansweb.org/seismograph/</loc>
-		<lastmod>2025-10-08</lastmod>
+		<lastmod>2025-10-01</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
 	<url>
 		<loc>https://iansweb.org/sensors/</loc>
-		<lastmod>2025-11-06</lastmod>
+		<lastmod>2026-03-09</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
@@ -85,7 +91,7 @@
 	</url>
 	<url>
 		<loc>https://iansweb.org/sensors/3J1/</loc>
-		<lastmod>2025-11-06</lastmod>
+		<lastmod>2026-03-09</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
@@ -97,19 +103,19 @@
 	</url>
 	<url>
 		<loc>https://iansweb.org/sensors/APS-C 1/</loc>
-		<lastmod>2025-06-03</lastmod>
+		<lastmod>2025-05-30</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
 	<url>
 		<loc>https://iansweb.org/sensors/APS-C 2/</loc>
-		<lastmod>2025-06-03</lastmod>
+		<lastmod>2025-05-30</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
 	<url>
 		<loc>https://iansweb.org/sensors/APS-C 3/</loc>
-		<lastmod>2025-06-03</lastmod>
+		<lastmod>2025-05-30</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
@@ -127,7 +133,7 @@
 	</url>
 	<url>
 		<loc>https://iansweb.org/sensors/AR1820/</loc>
-		<lastmod>2025-04-28</lastmod>
+		<lastmod>2025-02-08</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
@@ -151,31 +157,31 @@
 	</url>
 	<url>
 		<loc>https://iansweb.org/sensors/GN5/</loc>
-		<lastmod>2025-11-06</lastmod>
+		<lastmod>2026-03-09</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
 	<url>
 		<loc>https://iansweb.org/sensors/GN8/</loc>
-		<lastmod>2025-11-06</lastmod>
+		<lastmod>2026-03-09</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
 	<url>
 		<loc>https://iansweb.org/sensors/GNK/</loc>
-		<lastmod>2025-11-06</lastmod>
+		<lastmod>2026-03-09</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
 	<url>
 		<loc>https://iansweb.org/sensors/GNV/</loc>
-		<lastmod>2025-11-06</lastmod>
+		<lastmod>2026-03-09</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
 	<url>
 		<loc>https://iansweb.org/sensors/IMX208/</loc>
-		<lastmod>2025-07-02</lastmod>
+		<lastmod>2026-03-09</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
@@ -271,7 +277,7 @@
 	</url>
 	<url>
 		<loc>https://iansweb.org/sensors/IMX335/</loc>
-		<lastmod>2025-07-02</lastmod>
+		<lastmod>2026-03-09</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
@@ -445,7 +451,7 @@
 	</url>
 	<url>
 		<loc>https://iansweb.org/sensors/IMX712/</loc>
-		<lastmod>2025-11-06</lastmod>
+		<lastmod>2026-03-09</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
@@ -469,13 +475,13 @@
 	</url>
 	<url>
 		<loc>https://iansweb.org/sensors/IMX787/</loc>
-		<lastmod>2025-07-02</lastmod>
+		<lastmod>2026-03-09</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
 	<url>
 		<loc>https://iansweb.org/sensors/IMX858/</loc>
-		<lastmod>2025-11-06</lastmod>
+		<lastmod>2026-03-09</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
@@ -487,25 +493,25 @@
 	</url>
 	<url>
 		<loc>https://iansweb.org/sensors/ISOCELL GN1/</loc>
-		<lastmod>2025-06-03</lastmod>
+		<lastmod>2025-05-30</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
 	<url>
 		<loc>https://iansweb.org/sensors/ISOCELL JN5/</loc>
-		<lastmod>2025-06-03</lastmod>
+		<lastmod>2025-05-30</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
 	<url>
 		<loc>https://iansweb.org/sensors/ISOCELL S5K3T2/</loc>
-		<lastmod>2025-06-03</lastmod>
+		<lastmod>2025-05-30</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
 	<url>
 		<loc>https://iansweb.org/sensors/ISOCELL S5K4H7/</loc>
-		<lastmod>2025-06-03</lastmod>
+		<lastmod>2025-05-30</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
@@ -571,13 +577,13 @@
 	</url>
 	<url>
 		<loc>https://iansweb.org/sensors/OV7251/</loc>
-		<lastmod>2025-10-28</lastmod>
+		<lastmod>2026-03-09</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
 	<url>
 		<loc>https://iansweb.org/sensors/OV9281/</loc>
-		<lastmod>2025-10-28</lastmod>
+		<lastmod>2026-03-09</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
@@ -643,7 +649,7 @@
 	</url>
 	<url>
 		<loc>https://iansweb.org/sensors/S5KHMXSP03/</loc>
-		<lastmod>2025-06-03</lastmod>
+		<lastmod>2025-05-30</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
@@ -667,7 +673,7 @@
 	</url>
 	<url>
 		<loc>https://iansweb.org/sensors/Ultra Wide/</loc>
-		<lastmod>2025-06-03</lastmod>
+		<lastmod>2025-05-30</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
@@ -699,7 +705,7 @@
 	</url>
 	<url>
 		<loc>https://iansweb.org/uitest/layout/</loc>
-		<lastmod>2025-07-08</lastmod>
+		<lastmod>2025-07-07</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
