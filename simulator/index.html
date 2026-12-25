@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#0b0e14" />
+    <title>Mk5 GLI (2.0T FSI BPY Tuned) — 3D Simulation</title>
+    <script type="module" crossorigin src="./assets/index-CocKLioD.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DnGSiV9v.css">
+  </head>
+  <body>
+    <canvas id="sim-canvas"></canvas>
+
+    <div id="loading-overlay">
+      <div class="loading-card">
+        <div class="loading-title">MK5 GLI · FSI BPY TUNED</div>
+        <div class="loading-subtitle" id="loading-status">Loading vehicle model…</div>
+        <div class="loading-bar-track">
+          <div class="loading-bar-fill" id="loading-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="hud-root">
+      <div class="hud-top-left">
+        <div class="hud-panel">
+          <div class="panel-header">
+            <span class="badge-brand">MK5 GLI · FSI BPY</span>
+            <button type="button" class="mode-toggle-btn" id="btn-mode-toggle" title="Toggle Drive / Real Log Replay (T)">
+              DRIVE MODE
+            </button>
+            <button type="button" class="track-toggle-btn" id="btn-track-toggle" title="Switch Track (L)">
+              PROVING GROUND
+            </button>
+            <span class="mode-pill" id="hud-trans-mode">AUTO</span>
+            <span class="mode-pill secondary" id="hud-cam-mode">CHASE</span>
+            <span class="mode-pill secondary" id="hud-lights">LIGHTS ON</span>
+            <button type="button" class="sound-toggle-btn" id="btn-hood-toggle" title="Open / Close Hood (O)">
+              HOOD CLOSED
+            </button>
+            <button type="button" class="sound-toggle-btn" id="btn-sound-toggle" title="Enable / Mute Audio (N)">
+              ENABLE SOUND
+            </button>
+            <span class="mode-pill gamepad hidden" id="hud-gamepad">GAMEPAD</span>
+            <span class="mode-pill calibrated hidden" id="hud-calibrated">REAL DATA</span>
+          </div>
+
+          <div class="lap-banner hidden" id="hud-lap-banner">
+            <span id="hud-lap-num">LAP 1</span>
+            <span id="hud-lap-time">00:00.0</span>
+            <span id="hud-lap-best">BEST --:--.-</span>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="metric">
+              <span class="metric-label">BOOST</span>
+              <span class="metric-value" id="hud-boost">-9.5 PSI</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">MAF</span>
+              <span class="metric-value" id="hud-maf">3.2 g/s</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">G-FORCE (LAT/LON)</span>
+              <span class="metric-value" id="hud-gforce">0.00 / 0.00</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">STEER / FLAGS</span>
+              <span class="metric-value" id="hud-steer">0.0°</span>
+            </div>
+          </div>
+
+          <div class="wheels-widget" aria-label="Wheel suspension and slip">
+            <div class="wheel-cell" id="wheel-FL">
+              <span class="wheel-tag">FL</span>
+              <div class="wheel-track"><div class="wheel-bar susp"></div></div>
+              <div class="wheel-track slim"><div class="wheel-bar slip"></div></div>
+            </div>
+            <div class="wheel-cell" id="wheel-FR">
+              <span class="wheel-tag">FR</span>
+              <div class="wheel-track"><div class="wheel-bar susp"></div></div>
+              <div class="wheel-track slim"><div class="wheel-bar slip"></div></div>
+            </div>
+            <div class="wheel-cell" id="wheel-RL">
+              <span class="wheel-tag">RL</span>
+              <div class="wheel-track"><div class="wheel-bar susp"></div></div>
+              <div class="wheel-track slim"><div class="wheel-bar slip"></div></div>
+            </div>
+            <div class="wheel-cell" id="wheel-RR">
+              <span class="wheel-tag">RR</span>
+              <div class="wheel-track"><div class="wheel-bar susp"></div></div>
+              <div class="wheel-track slim"><div class="wheel-bar slip"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <details class="hud-panel paint-panel">
+          <summary>Paint · <span id="hud-paint-name">Platinum Gray Metallic (LD7X)</span></summary>
+          <div class="paint-row">
+            <div class="paint-swatches" id="paint-swatches"></div>
+            <label class="paint-custom-wrap" title="Custom metallic paint color">
+              <input type="color" id="paint-custom-input" value="#454b54" />
+            </label>
+          </div>
+        </details>
+
+        <details class="hud-panel tuning-panel">
+          <summary>Tuning · Friction &amp; Engine</summary>
+          <div class="tuning-body">
+            <div class="tuning-section-label">Tires &amp; Track Surface</div>
+            <div class="chip-row" id="grip-presets">
+              <button type="button" class="chip-btn active" data-grip="1.0">Dry</button>
+              <button type="button" class="chip-btn" data-grip="1.28">Sticky</button>
+              <button type="button" class="chip-btn" data-grip="0.82">Damp</button>
+              <button type="button" class="chip-btn" data-grip="0.60">Wet</button>
+              <button type="button" class="chip-btn" data-grip="0.28">Ice</button>
+            </div>
+            <label class="slider-row">
+              <span>Track Grip</span>
+              <input type="range" id="tune-track-grip" min="0.20" max="1.40" step="0.02" value="1.00" />
+              <output id="val-track-grip">1.00×</output>
+            </label>
+            <label class="slider-row">
+              <span>Tire μ</span>
+              <input type="range" id="tune-tire-mu" min="0.40" max="1.60" step="0.02" value="1.12" />
+              <output id="val-tire-mu">1.12</output>
+            </label>
+            <label class="slider-row">
+              <span>Rear Balance</span>
+              <input type="range" id="tune-rear-bal" min="0.60" max="1.30" step="0.02" value="1.00" />
+              <output id="val-rear-bal">1.00×</output>
+            </label>
+
+            <div class="tuning-section-label">Engine · 2.0T FSI BPY</div>
+            <div class="chip-row" id="engine-presets">
+              <button type="button" class="chip-btn" data-stage="stock">Stock</button>
+              <button type="button" class="chip-btn active" data-stage="logged">BPY Tune</button>
+              <button type="button" class="chip-btn" data-stage="k04">K04</button>
+              <button type="button" class="chip-btn" data-stage="stage3">Stage 3+</button>
+            </div>
+            <label class="slider-row">
+              <span>Boost Scale</span>
+              <input type="range" id="tune-boost" min="0.45" max="1.75" step="0.02" value="1.00" />
+              <output id="val-boost">18.0 PSI</output>
+            </label>
+            <label class="slider-row">
+              <span>Power Scale</span>
+              <input type="range" id="tune-power" min="0.60" max="1.80" step="0.02" value="1.00" />
+              <output id="val-power">1.00×</output>
+            </label>
+            <label class="slider-row">
+              <span>Spool Rate</span>
+              <input type="range" id="tune-spool" min="1.0" max="8.0" step="0.1" value="2.9" />
+              <output id="val-spool">2.9</output>
+            </label>
+            <label class="slider-row">
+              <span>Redline</span>
+              <input type="range" id="tune-redline" min="6000" max="8000" step="100" value="6800" />
+              <output id="val-redline">6800</output>
+            </label>
+            <label class="slider-row">
+              <span>Shift Time</span>
+              <input type="range" id="tune-shift" min="0.08" max="0.60" step="0.02" value="0.45" />
+              <output id="val-shift">0.45s</output>
+            </label>
+            <label class="slider-row">
+              <span>Final Drive</span>
+              <input type="range" id="tune-final" min="0.80" max="1.25" step="0.01" value="1.00" />
+              <output id="val-final">1.00×</output>
+            </label>
+
+            <button type="button" class="reset-tune-btn" id="btn-reset-tune">Reset to Logged BPY</button>
+          </div>
+        </details>
+
+        <details class="hud-panel tuning-panel graphics-panel">
+          <summary>Graphics &amp; Engine</summary>
+          <div class="tuning-body">
+            <div class="tuning-section-label">Graphics Mode</div>
+            <div class="chip-row" id="graphics-presets">
+              <button type="button" class="chip-btn" data-gfx="low">Low</button>
+              <button type="button" class="chip-btn" data-gfx="medium">Medium</button>
+              <button type="button" class="chip-btn active" data-gfx="high">High</button>
+              <button type="button" class="chip-btn" data-gfx="ultra">Ultra</button>
+            </div>
+
+            <div class="tuning-section-label">Render Objects</div>
+            <div class="toggle-grid">
+              <label class="toggle-check"><input type="checkbox" id="chk-layer-interior" checked /> Interior</label>
+              <label class="toggle-check"><input type="checkbox" id="chk-layer-detail" checked /> Cabin Details</label>
+              <label class="toggle-check"><input type="checkbox" id="chk-layer-exhaust" checked /> Exhaust</label>
+              <label class="toggle-check"><input type="checkbox" id="chk-layer-engine" checked /> Engine Bay</label>
+              <label class="toggle-check"><input type="checkbox" id="chk-layer-underbody" /> Underbody</label>
+              <label class="toggle-check"><input type="checkbox" id="chk-layer-shadows" checked /> Shadows</label>
+              <label class="toggle-check"><input type="checkbox" id="chk-touch-controls" /> Touch Controls</label>
+            </div>
+
+            <div class="tuning-section-label">Engine Animation</div>
+            <div class="chip-row" id="engine-anim-modes">
+              <button type="button" class="chip-btn active" data-anim="realtime">Real 1×</button>
+              <button type="button" class="chip-btn" data-anim="slow10">Slow 1/10×</button>
+              <button type="button" class="chip-btn" data-anim="slow60">Inspect 1/60×</button>
+              <button type="button" class="chip-btn" data-anim="off">Off</button>
+            </div>
+          </div>
+        </details>
+
+        <details class="hud-panel controls-panel">
+          <summary>Controls</summary>
+          <div class="controls-list">
+            <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / Arrows</div><span>Drive &amp; Steer</span>
+            <div><kbd>MMB</kbd> Drag</div><span>Orbit Around Car</span>
+            <div><kbd>Shift</kbd>+<kbd>MMB</kbd> / <kbd>RMB</kbd></div><span>Pan Target</span>
+            <div><kbd>Scroll</kbd> / <kbd>V</kbd></div><span>Zoom / Reset Cam</span>
+            <div><kbd>L</kbd></div><span>Switch Track</span>
+            <div><kbd>T</kbd></div><span>Drive / Real Replay</span>
+            <div><kbd>Space</kbd></div><span>Handbrake / Play-Pause</span>
+            <div><kbd>Q</kbd> / <kbd>E</kbd></div><span>Shift Down / Up</span>
+            <div><kbd>M</kbd></div><span>Auto / Manual</span>
+            <div><kbd>C</kbd></div><span>Camera View</span>
+            <div><kbd>O</kbd></div><span>Open / Close Hood</span>
+            <div><kbd>H</kbd></div><span>Headlights</span>
+            <div><kbd>N</kbd> / <kbd>K</kbd></div><span>Mute / Cold Start</span>
+            <div><kbd>Pad</kbd> LS/RT/LT</div><span>Steer / Gas / Brake</span>
+            <div><kbd>Pad</kbd> LB/RB · RS</div><span>Shift · Orbit Cam</span>
+            <div><kbd>R</kbd></div><span>Reset Car</span>
+          </div>
+        </details>
+      </div>
+
+      <!-- Replay controls (shown only in Real Log Replay mode) -->
+      <div class="replay-bar hidden" id="replay-bar">
+        <div class="replay-row">
+          <button type="button" class="replay-btn primary" id="replay-play-btn">PAUSE</button>
+          <span class="replay-time" id="replay-time">00:00 / 20:20</span>
+          <input type="range" id="replay-scrubber" min="0" max="1220" step="0.1" value="0" />
+          <div class="replay-speeds">
+            <button type="button" class="speed-btn" data-speed="0.5">0.5×</button>
+            <button type="button" class="speed-btn active" data-speed="1">1×</button>
+            <button type="button" class="speed-btn" data-speed="2">2×</button>
+            <button type="button" class="speed-btn" data-speed="4">4×</button>
+          </div>
+        </div>
+        <div class="replay-bookmarks" id="replay-bookmarks"></div>
+      </div>
+
+      <div class="hud-bottom-right">
+        <div class="cluster-card">
+          <svg id="tach-svg" viewBox="0 0 220 220" width="210" height="210">
+            <circle cx="110" cy="110" r="96" fill="rgba(10,12,16,0.85)" stroke="rgba(255,255,255,0.12)" stroke-width="2" />
+            <g id="tach-ticks"></g>
+            <path id="tach-arc-bg" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="10" stroke-linecap="round" />
+            <path id="tach-arc-redline" fill="none" stroke="rgba(235,55,65,0.65)" stroke-width="10" stroke-linecap="round" />
+            <path id="tach-arc-active" fill="none" stroke="#ff3b47" stroke-width="10" stroke-linecap="round" />
+            <line id="tach-needle" x1="110" y1="110" x2="110" y2="30" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+            <circle cx="110" cy="110" r="8" fill="#1b1f27" stroke="rgba(255,255,255,0.4)" stroke-width="2" />
+            <text id="hud-gear" x="110" y="152" text-anchor="middle" class="svg-gear">N</text>
+            <text x="110" y="170" text-anchor="middle" class="svg-label">GEAR</text>
+            <text id="hud-rpm" x="110" y="88" text-anchor="middle" class="svg-rpm">800</text>
+            <text x="110" y="100" text-anchor="middle" class="svg-label">RPM</text>
+          </svg>
+
+          <div class="speed-stack">
+            <div class="speed-primary">
+              <span id="hud-mph">0</span>
+              <span class="unit">MPH</span>
+            </div>
+            <div class="speed-secondary"><span id="hud-kmh">0</span> km/h</div>
+
+            <div class="boost-meter">
+              <div class="boost-labels">
+                <span>-10</span>
+                <span id="hud-boost-bar-val">-9.5 PSI</span>
+                <span id="hud-boost-max-lbl">+22</span>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill boost" id="hud-boost-bar"></div>
+              </div>
+            </div>
+
+            <div class="pedal-bars">
+              <div class="pedal">
+                <span class="pedal-label">THR</span>
+                <div class="meter-track"><div class="meter-fill thr" id="hud-thr-bar"></div></div>
+              </div>
+              <div class="pedal">
+                <span class="pedal-label">BRK</span>
+                <div class="meter-track"><div class="meter-fill brk" id="hud-brk-bar"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile portrait rotate prompt -->
+    <div id="rotate-overlay" role="dialog" aria-label="Rotate device to landscape">
+      <div class="rotate-card">
+        <div class="rotate-icon" aria-hidden="true">📱↻</div>
+        <div class="rotate-title">Rotate to Landscape</div>
+        <div class="rotate-subtitle">
+          For the full Mk5 GLI driving cockpit and thumb controls, turn your phone sideways.
+        </div>
+        <button type="button" class="rotate-btn" id="btn-dismiss-rotate">Continue Anyway</button>
+      </div>
+    </div>
+
+    <!-- Mobile landscape compact top HUD bar -->
+    <div id="mobile-top-bar">
+      <div class="mob-telemetry">
+        <span class="mob-mph"><strong id="mob-mph">0</strong> MPH</span>
+        <span class="mob-gear" id="mob-gear">N</span>
+        <span class="mob-stat"><strong id="mob-rpm">800</strong> RPM</span>
+        <span class="mob-stat boost" id="mob-boost">-9.5 PSI</span>
+      </div>
+      <div class="mob-actions">
+        <button type="button" class="mob-pill" id="mob-btn-cam">CAM</button>
+        <button type="button" class="mob-pill" id="mob-btn-hood">HOOD</button>
+        <button type="button" class="mob-pill" id="mob-btn-track">TRACK</button>
+        <button type="button" class="mob-pill" id="mob-btn-audio">AUDIO</button>
+        <button type="button" class="mob-pill menu" id="mob-btn-menu">MENU</button>
+        <button type="button" class="mob-pill" id="mob-btn-fullscreen" aria-label="Fullscreen">⛶</button>
+      </div>
+    </div>
+
+    <!-- Multi-touch driving controls -->
+    <div id="touch-controls" aria-label="Touch driving controls">
+      <div class="touch-cluster touch-left">
+        <div class="touch-aux-row">
+          <button type="button" class="touch-btn aux" id="touch-btn-hb">HB</button>
+          <button type="button" class="touch-btn aux" id="touch-btn-sdown">Q−</button>
+          <button type="button" class="touch-btn aux" id="touch-btn-sup">E+</button>
+          <button type="button" class="touch-btn aux active" id="touch-btn-auto">AUTO</button>
+        </div>
+        <div class="touch-main-row">
+          <button type="button" class="touch-btn steer" id="touch-btn-left" aria-label="Steer left">◀</button>
+          <button type="button" class="touch-btn steer" id="touch-btn-right" aria-label="Steer right">▶</button>
+        </div>
+      </div>
+
+      <div class="touch-cluster touch-right">
+        <div class="touch-aux-row">
+          <button type="button" class="touch-btn aux" id="touch-btn-reset">RST</button>
+          <button type="button" class="touch-btn aux" id="touch-btn-lights">LIGHTS</button>
+        </div>
+        <div class="touch-main-row pedals">
+          <button type="button" class="touch-btn pedal brake" id="touch-btn-brake" aria-label="Brake">BRAKE</button>
+          <button type="button" class="touch-btn pedal gas" id="touch-btn-gas" aria-label="Throttle">GAS</button>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>

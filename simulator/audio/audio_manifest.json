@@ -1,0 +1,29 @@
+{
+  "sourceFolder": "Audio from Jan 23",
+  "sampleRate": 32000,
+  "clips": {
+    "startup": {
+      "url": "/audio/startup.wav",
+      "durationSec": 3.2,
+      "source": "cold start.flac"
+    },
+    "idle": {
+      "url": "/audio/idle_loop.wav",
+      "durationSec": 2.65,
+      "refRpm": 800,
+      "source": "cold start.flac"
+    },
+    "mid": {
+      "url": "/audio/mid_loop.wav",
+      "durationSec": 2.45,
+      "refRpm": 3200,
+      "source": "Voice 006.m4a"
+    },
+    "high": {
+      "url": "/audio/high_loop.wav",
+      "durationSec": 2.25,
+      "refRpm": 5100,
+      "source": "Voice 006.m4a"
+    }
+  }
+}

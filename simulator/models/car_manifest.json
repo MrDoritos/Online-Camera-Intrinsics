@@ -1,0 +1,177 @@
+{
+  "sourceBlend": "GLI Model7.blend",
+  "modelFile": "gli_car.glb",
+  "scaleFactor": 0.669573,
+  "coordinateSystem": {
+    "forward": "+Z",
+    "up": "+Y",
+    "left": "+X"
+  },
+  "dimensionsMeters": {
+    "width": 2.006,
+    "length": 4.7602,
+    "height": 1.4176,
+    "wheelbase": 2.578,
+    "frontTrack": 1.4916,
+    "rearTrack": 1.4916,
+    "wheelRadius": 0.3089,
+    "tireWidth": 0.2151,
+    "groundClearance": 0.1095
+  },
+  "wheels": {
+    "Wheel_FL": {
+      "position": [
+        0.74582,
+        0.30928,
+        1.289
+      ],
+      "mountQuaternion": [
+        1.3e-05,
+        -0.003242,
+        -0.004134,
+        0.999986
+      ],
+      "radius": 0.30889,
+      "width": 0.21511,
+      "runoutMm": 0.301,
+      "isFront": true,
+      "isLeft": true
+    },
+    "Wheel_FR": {
+      "position": [
+        -0.74582,
+        0.30928,
+        1.289
+      ],
+      "mountQuaternion": [
+        1.3e-05,
+        0.003242,
+        0.004134,
+        0.999986
+      ],
+      "radius": 0.30889,
+      "width": 0.21504,
+      "runoutMm": 0.301,
+      "isFront": true,
+      "isLeft": false
+    },
+    "Wheel_RL": {
+      "position": [
+        0.74582,
+        0.30928,
+        -1.289
+      ],
+      "mountQuaternion": [
+        -1.3e-05,
+        0.003242,
+        -0.004134,
+        0.999986
+      ],
+      "radius": 0.30889,
+      "width": 0.21508,
+      "runoutMm": 0.301,
+      "isFront": false,
+      "isLeft": true
+    },
+    "Wheel_RR": {
+      "position": [
+        -0.74582,
+        0.30928,
+        -1.289
+      ],
+      "mountQuaternion": [
+        -1.3e-05,
+        -0.003242,
+        0.004134,
+        0.999986
+      ],
+      "radius": 0.30889,
+      "width": 0.21511,
+      "runoutMm": 0.3,
+      "isFront": false,
+      "isLeft": false
+    }
+  },
+  "stats": {
+    "rawTriangles": 2443805,
+    "exportedTriangles": 797535,
+    "meshCount": 170,
+    "highRes": false,
+    "categories": {
+      "exterior": {
+        "meshCount": 37,
+        "rawTriangles": 704980,
+        "exportedTriangles": 367921
+      },
+      "interior": {
+        "meshCount": 29,
+        "rawTriangles": 332590,
+        "exportedTriangles": 167103
+      },
+      "interiorDetail": {
+        "meshCount": 11,
+        "rawTriangles": 170025,
+        "exportedTriangles": 32238
+      },
+      "exhaust": {
+        "meshCount": 5,
+        "rawTriangles": 25624,
+        "exportedTriangles": 21668
+      },
+      "engine": {
+        "meshCount": 14,
+        "rawTriangles": 277148,
+        "exportedTriangles": 69372
+      },
+      "underbody": {
+        "meshCount": 70,
+        "rawTriangles": 245870,
+        "exportedTriangles": 68075
+      },
+      "wheels": {
+        "meshCount": 4,
+        "rawTriangles": 687568,
+        "exportedTriangles": 71158
+      }
+    }
+  },
+  "hood": {
+    "pivot": [
+      0.0,
+      0.92411,
+      1.2667
+    ],
+    "openOffset": [
+      -0.0,
+      0.18375,
+      -0.05197
+    ],
+    "openAngleDeg": -53.13
+  },
+  "steeringWheel": {
+    "position": [
+      0.34648,
+      0.87129,
+      0.39528
+    ],
+    "mountQuaternion": [
+      0.157776,
+      0.696357,
+      0.154712,
+      0.68283
+    ]
+  },
+  "interior": {
+    "driverEyePosition": [
+      0.34648,
+      1.05498,
+      -0.10472
+    ]
+  },
+  "engineAnimation": {
+    "strokeMeters": 0.09008,
+    "crankRadiusMeters": 0.04504,
+    "conrodLengthMeters": 0.144,
+    "camGearRatio": 0.5
+  }
+}

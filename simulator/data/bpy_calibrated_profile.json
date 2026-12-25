@@ -1,0 +1,189 @@
+{
+  "vehicle": "Mk5 VW Jetta GLI 2.0T FSI (BPY Tuned)",
+  "transmission": "VW 02Q 6-Speed Manual (dual final drive)",
+  "sourceCsv": "combined.txt range 0 to 149248.csv",
+  "sampleCount": 149248,
+  "durationSeconds": 1220.1,
+  "distanceKm": 20.67,
+  "sampleRateHz": 122.32,
+  "gpsLagSeconds": 0.523,
+  "ambientPressureMbar": 910.0,
+  "elevationM": 860.0,
+  "imuCalibration": {
+    "uUp": [
+      0.9981,
+      0.06104,
+      0.00852
+    ],
+    "uFwd": [
+      -0.06146,
+      0.9961,
+      0.06331
+    ],
+    "uLeft": [
+      -0.00462,
+      -0.06371,
+      0.99796
+    ],
+    "idleGravityMs2": 9.7618,
+    "corrLongGps": 0.91,
+    "corrLatGps": 0.6604,
+    "corrYawGps": 0.787
+  },
+  "gearbox": {
+    "kRpmPerMs": [
+      387.966,
+      252.737,
+      176.387,
+      132.765,
+      104.405,
+      87.497
+    ],
+    "totalGearRatios": [
+      12.5296,
+      8.1623,
+      5.6965,
+      4.2877,
+      3.3718,
+      2.8258
+    ],
+    "reverseTotalRatio": 12.5419,
+    "estimatedShiftDurationS": 0.45,
+    "idleRpm": 800.0,
+    "maxObservedRpm": 6559.0,
+    "redlineRpm": 6800
+  },
+  "engine": {
+    "rpmBreakpoints": [
+      800,
+      1500,
+      2000,
+      2500,
+      3000,
+      3500,
+      4000,
+      4500,
+      5000,
+      5500,
+      6000,
+      6500,
+      6800
+    ],
+    "wotBoostCurvePsi": [
+      0.0,
+      5.97,
+      11.26,
+      16.96,
+      16.43,
+      14.69,
+      16.37,
+      16.14,
+      14.66,
+      13.23,
+      11.04,
+      9.93,
+      8.93
+    ],
+    "wotMafCurveGs": [
+      3.2,
+      48.1,
+      71.9,
+      102.0,
+      116.1,
+      127.0,
+      156.4,
+      170.9,
+      183.7,
+      192.1,
+      199.1,
+      202.4,
+      202.5
+    ],
+    "wotTorqueCurveNm": [
+      95.0,
+      261.1,
+      342.2,
+      357.8,
+      353.6,
+      357.2,
+      357.9,
+      340.2,
+      318.2,
+      300.2,
+      291.8,
+      278.4,
+      265.1
+    ],
+    "naBaseTorqueCurveNm": [
+      95.0,
+      194.1,
+      207.2,
+      180.7,
+      181.3,
+      193.2,
+      183.9,
+      176.0,
+      172.2,
+      170.1,
+      178.1,
+      176.8,
+      174.8
+    ],
+    "estimatedPeakTorqueNm": 357.9,
+    "estimatedPeakTorqueRpm": 4000,
+    "estimatedPeakHp": 254.1,
+    "estimatedPeakHpRpm": 6500,
+    "peakBoostPsi": 18.01,
+    "peakMafGs": 203.6,
+    "boostSpoolRate": 2.93,
+    "boostBleedRate": 4.5
+  },
+  "dynamicsEnvelope": {
+    "maxAccelG": 0.477,
+    "p99AccelG": 0.366,
+    "maxBrakeG": 0.544,
+    "p99BrakeG": 0.376,
+    "maxLatG": 0.524,
+    "p99LatG": 0.329,
+    "maxSpeedMph": 96.8,
+    "roadVertRmsMs2": 1.085
+  },
+  "bookmarks": [
+    {
+      "label": "Drive Start",
+      "startSec": 150.0,
+      "endSec": 240.0,
+      "summary": "70 mph \u00b7 6517 RPM \u00b7 +14.7 PSI"
+    },
+    {
+      "label": "Peak Boost Pull",
+      "startSec": 359.8,
+      "endSec": 387.8,
+      "summary": "65 mph \u00b7 6158 RPM \u00b7 +18.0 PSI"
+    },
+    {
+      "label": "Top Speed Highway Run",
+      "startSec": 659.7,
+      "endSec": 691.7,
+      "summary": "97 mph \u00b7 5719 RPM \u00b7 +16.7 PSI"
+    },
+    {
+      "label": "Redline Pull",
+      "startSec": 852.0,
+      "endSec": 878.0,
+      "summary": "71 mph \u00b7 6559 RPM \u00b7 +17.5 PSI"
+    },
+    {
+      "label": "Hardest Corner",
+      "startSec": 843.7,
+      "endSec": 869.7,
+      "summary": "71 mph \u00b7 6559 RPM \u00b7 +15.5 PSI"
+    },
+    {
+      "label": "Hardest Braking Zone",
+      "startSec": 1133.3,
+      "endSec": 1159.3,
+      "summary": "58 mph \u00b7 4520 RPM \u00b7 +4.9 PSI"
+    }
+  ]
+}
