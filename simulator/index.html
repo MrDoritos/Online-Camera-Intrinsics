@@ -10,8 +10,8 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="theme-color" content="#0b0e14" />
     <title>Mk5 GLI (2.0T FSI BPY Tuned) — 3D Simulation</title>
-    <script type="module" crossorigin src="./assets/index-CocKLioD.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DnGSiV9v.css">
+    <script type="module" crossorigin src="./assets/index-Hp-irq36.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CFeMu41f.css">
   </head>
   <body>
     <canvas id="sim-canvas"></canvas>
@@ -43,8 +43,8 @@
             <button type="button" class="sound-toggle-btn" id="btn-hood-toggle" title="Open / Close Hood (O)">
               HOOD CLOSED
             </button>
-            <button type="button" class="sound-toggle-btn" id="btn-sound-toggle" title="Enable / Mute Audio (N)">
-              ENABLE SOUND
+            <button type="button" class="sound-toggle-btn active" id="btn-sound-toggle" title="Enable / Mute Audio (N)">
+              SOUND ON
             </button>
             <span class="mode-pill gamepad hidden" id="hud-gamepad">GAMEPAD</span>
             <span class="mode-pill calibrated hidden" id="hud-calibrated">REAL DATA</span>
@@ -135,6 +135,58 @@
               <input type="range" id="tune-rear-bal" min="0.60" max="1.30" step="0.02" value="1.00" />
               <output id="val-rear-bal">1.00×</output>
             </label>
+
+            <div class="tuning-section-label">Suspension &amp; Chassis</div>
+            <div class="chip-row" id="susp-presets">
+              <button type="button" class="chip-btn active" data-susp="oem">OEM GLI</button>
+              <button type="button" class="chip-btn" data-susp="track">Track</button>
+              <button type="button" class="chip-btn" data-susp="comfort">Comfort</button>
+              <button type="button" class="chip-btn" data-susp="autox">AutoX</button>
+            </div>
+            <label class="slider-row">
+              <span>Ride Height</span>
+              <input type="range" id="tune-ride-height" min="-55" max="45" step="1" value="0" />
+              <output id="val-ride-height">0 mm</output>
+            </label>
+            <label class="slider-row">
+              <span>Front Spring</span>
+              <input type="range" id="tune-spring-f" min="18" max="75" step="1" value="36" />
+              <output id="val-spring-f">36 kN/m</output>
+            </label>
+            <label class="slider-row">
+              <span>Rear Spring</span>
+              <input type="range" id="tune-spring-r" min="16" max="68" step="1" value="30" />
+              <output id="val-spring-r">30 kN/m</output>
+            </label>
+            <label class="slider-row">
+              <span>Bump Damper</span>
+              <input type="range" id="tune-damp-bump" min="0.35" max="2.20" step="0.05" value="1.00" />
+              <output id="val-damp-bump">1.00×</output>
+            </label>
+            <label class="slider-row">
+              <span>Rebound</span>
+              <input type="range" id="tune-damp-reb" min="0.35" max="2.20" step="0.05" value="1.00" />
+              <output id="val-damp-reb">1.00×</output>
+            </label>
+            <label class="slider-row">
+              <span>Front Sway</span>
+              <input type="range" id="tune-sway-f" min="0" max="45" step="1" value="16" />
+              <output id="val-sway-f">16 kN/m</output>
+            </label>
+            <label class="slider-row">
+              <span>Rear Sway</span>
+              <input type="range" id="tune-sway-r" min="0" max="45" step="1" value="11" />
+              <output id="val-sway-r">11 kN/m</output>
+            </label>
+
+            <div class="tuning-section-label">Joystick / Gamepad Pedals</div>
+            <div class="chip-row" id="pad-pedal-modes">
+              <button type="button" class="chip-btn active" data-padmode="auto">Auto</button>
+              <button type="button" class="chip-btn" data-padmode="triggers">Triggers</button>
+              <button type="button" class="chip-btn" data-padmode="stick">Stick Y</button>
+              <button type="button" class="chip-btn" data-padmode="pedals">Pedals</button>
+            </div>
+            <div class="pad-readout" id="pad-live-readout">No gamepad connected</div>
 
             <div class="tuning-section-label">Engine · 2.0T FSI BPY</div>
             <div class="chip-row" id="engine-presets">
