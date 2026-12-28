@@ -10,8 +10,8 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="theme-color" content="#0b0e14" />
     <title>Mk5 GLI (2.0T FSI BPY Tuned) — 3D Simulation</title>
-    <script type="module" crossorigin src="./assets/index-Hp-irq36.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CFeMu41f.css">
+    <script type="module" crossorigin src="./assets/index-BlwAFsKq.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-LTNNi_o1.css">
   </head>
   <body>
     <canvas id="sim-canvas"></canvas>
@@ -54,6 +54,22 @@
             <span id="hud-lap-num">LAP 1</span>
             <span id="hud-lap-time">00:00.0</span>
             <span id="hud-lap-best">BEST --:--.-</span>
+          </div>
+
+          <div class="mountain-banner hidden" id="hud-mountain-banner">
+            <span id="hud-mtn-alt">ALT 0 m</span>
+            <span id="hud-mtn-grade">+0.0%</span>
+            <span class="mtn-status" id="hud-mtn-status">ALPINE PASS</span>
+            <button type="button" class="mtn-seed-btn" id="btn-mtn-seed" title="Generate new procedural mountain">NEW</button>
+          </div>
+
+          <div class="infinite-banner hidden" id="hud-infinite-banner">
+            <span id="hud-inf-odo">0.0 MI</span>
+            <span id="hud-inf-alt">ALT 0m</span>
+            <span id="hud-inf-grade">+0.0%</span>
+            <span class="inf-biome" id="hud-inf-biome">MEADOW</span>
+            <span id="hud-inf-hdg">N</span>
+            <button type="button" class="inf-seed-btn" id="btn-inf-seed" title="Generate new infinite valley">NEW</button>
           </div>
 
           <div class="telemetry-grid">
@@ -110,8 +126,34 @@
         </details>
 
         <details class="hud-panel tuning-panel">
-          <summary>Tuning · Friction &amp; Engine</summary>
+          <summary>Tuning · Friction, DSG &amp; Engine</summary>
           <div class="tuning-body">
+            <div class="tuning-toolbar">
+              <button type="button" class="chip-btn help-btn" id="btn-param-help">? Help</button>
+              <button type="button" class="chip-btn" id="btn-cfg-save">Save</button>
+              <button type="button" class="chip-btn" id="btn-cfg-export">Export</button>
+              <button type="button" class="chip-btn" id="btn-cfg-import">Import</button>
+              <input type="file" id="cfg-import-input" accept=".json,application/json" hidden />
+            </div>
+            <div class="pad-readout" id="cfg-save-status">Auto-save enabled</div>
+
+            <div class="tuning-section-label">Transmission &amp; DSG</div>
+            <div class="chip-row" id="trans-type-btns">
+              <button type="button" class="chip-btn active" data-trans="02q">02Q 6MT</button>
+              <button type="button" class="chip-btn" data-trans="dsg">DQ250 DSG</button>
+            </div>
+            <div id="dsg-controls" class="hidden">
+              <div class="chip-row" id="dsg-mode-btns">
+                <button type="button" class="chip-btn" data-dsg="D">D Drive</button>
+                <button type="button" class="chip-btn active" data-dsg="S">S Sport</button>
+                <button type="button" class="chip-btn" data-dsg="M">M Manual</button>
+              </div>
+              <label class="toggle-check" style="margin-bottom: 2px;">
+                <input type="checkbox" id="chk-dsg-ratios" checked /> Use DQ250 Ratios (4.059 / 3.136 FD)
+              </label>
+              <div class="pad-readout">Launch Control: hold Brake + Gas while stopped in S/M</div>
+            </div>
+
             <div class="tuning-section-label">Tires &amp; Track Surface</div>
             <div class="chip-row" id="grip-presets">
               <button type="button" class="chip-btn active" data-grip="1.0">Dry</button>
@@ -135,6 +177,20 @@
               <input type="range" id="tune-rear-bal" min="0.60" max="1.30" step="0.02" value="1.00" />
               <output id="val-rear-bal">1.00×</output>
             </label>
+            <label class="slider-row">
+              <span>Steer Sens</span>
+              <input type="range" id="tune-steer-sens" min="0.35" max="1.80" step="0.05" value="1.00" />
+              <output id="val-steer-sens">1.00×</output>
+            </label>
+            <label class="slider-row">
+              <span>Steer Expo</span>
+              <input type="range" id="tune-steer-expo" min="1.00" max="2.50" step="0.05" value="1.45" />
+              <output id="val-steer-expo">1.45</output>
+            </label>
+            <div class="chip-row" id="touch-steer-mode" style="margin-top: 2px;">
+              <button type="button" class="chip-btn active" data-tsteer="wheel">Touch Wheel</button>
+              <button type="button" class="chip-btn" data-tsteer="buttons">Touch Buttons</button>
+            </div>
 
             <div class="tuning-section-label">Suspension &amp; Chassis</div>
             <div class="chip-row" id="susp-presets">
@@ -226,7 +282,104 @@
               <output id="val-final">1.00×</output>
             </label>
 
-            <button type="button" class="reset-tune-btn" id="btn-reset-tune">Reset to Logged BPY</button>
+            <details class="advanced-tuning" id="advanced-tuning-details">
+              <summary>Advanced Physics Parameters</summary>
+              <div class="tuning-body" style="margin-top: 6px;">
+                <div class="truth-status-line" id="truth-status-line">Truth: fallback defaults</div>
+                <div class="tuning-section-label">DSG Fine Tuning</div>
+                <label class="slider-row">
+                  <span>DSG Shift</span>
+                  <input type="range" id="tune-dsg-shift" min="0.04" max="0.25" step="0.01" value="0.09" />
+                  <output id="val-dsg-shift">0.09s</output>
+                </label>
+                <label class="slider-row">
+                  <span>Torque Cut</span>
+                  <input type="range" id="tune-dsg-cut" min="15" max="95" step="5" value="55" />
+                  <output id="val-dsg-cut">55%</output>
+                </label>
+                <label class="slider-row">
+                  <span>Launch RPM</span>
+                  <input type="range" id="tune-dsg-launch" min="2200" max="4500" step="100" value="3200" />
+                  <output id="val-dsg-launch">3200</output>
+                </label>
+
+                <div class="tuning-section-label">Mass, Balance &amp; Aero</div>
+                <label class="slider-row">
+                  <span>Mass</span>
+                  <input type="range" id="tune-mass" min="1200" max="2000" step="10" value="1540" />
+                  <output id="val-mass">1540 kg</output>
+                </label>
+                <label class="slider-row">
+                  <span>Front Bias</span>
+                  <input type="range" id="tune-wbias" min="0.50" max="0.68" step="0.01" value="0.60" />
+                  <output id="val-wbias">60%</output>
+                </label>
+                <label class="slider-row">
+                  <span>CG Height</span>
+                  <input type="range" id="tune-cg" min="0.38" max="0.65" step="0.01" value="0.50" />
+                  <output id="val-cg">0.50 m</output>
+                </label>
+                <label class="slider-row">
+                  <span>Drag Cd</span>
+                  <input type="range" id="tune-cd" min="0.22" max="0.45" step="0.01" value="0.31" />
+                  <output id="val-cd">0.31</output>
+                </label>
+                <label class="slider-row">
+                  <span>Rolling Crr</span>
+                  <input type="range" id="tune-crr" min="0.006" max="0.025" step="0.001" value="0.013" />
+                  <output id="val-crr">0.013</output>
+                </label>
+                <label class="slider-row">
+                  <span>Driv. Eff.</span>
+                  <input type="range" id="tune-eff" min="0.78" max="0.95" step="0.01" value="0.88" />
+                  <output id="val-eff">0.88</output>
+                </label>
+                <label class="slider-row">
+                  <span>XDS Lock</span>
+                  <input type="range" id="tune-xds" min="0.00" max="1.00" step="0.02" value="0.42" />
+                  <output id="val-xds">0.42</output>
+                </label>
+                <label class="slider-row">
+                  <span>Eng. Brake</span>
+                  <input type="range" id="tune-engbrk" min="0.005" max="0.045" step="0.001" value="0.018" />
+                  <output id="val-engbrk">0.018</output>
+                </label>
+                <label class="slider-row">
+                  <span>Boost Bleed</span>
+                  <input type="range" id="tune-bleed" min="1.5" max="12.0" step="0.1" value="4.5" />
+                  <output id="val-bleed">4.5</output>
+                </label>
+
+                <div class="tuning-section-label">Tires, Brakes &amp; Steering</div>
+                <label class="slider-row">
+                  <span>Corner Stf F</span>
+                  <input type="range" id="tune-cf" min="8.0" max="26.0" step="0.5" value="14.0" />
+                  <output id="val-cf">14.0</output>
+                </label>
+                <label class="slider-row">
+                  <span>Corner Stf R</span>
+                  <input type="range" id="tune-cr" min="8.0" max="26.0" step="0.5" value="17.5" />
+                  <output id="val-cr">17.5</output>
+                </label>
+                <label class="slider-row">
+                  <span>Brake Bias F</span>
+                  <input type="range" id="tune-bbias" min="0.50" max="0.85" step="0.01" value="0.68" />
+                  <output id="val-bbias">68%</output>
+                </label>
+                <label class="slider-row">
+                  <span>Max Brake</span>
+                  <input type="range" id="tune-btq" min="1500" max="4200" step="50" value="2650" />
+                  <output id="val-btq">2650 Nm</output>
+                </label>
+                <label class="slider-row">
+                  <span>Max Steer</span>
+                  <input type="range" id="tune-steer" min="24" max="42" step="1" value="34" />
+                  <output id="val-steer">34°</output>
+                </label>
+              </div>
+            </details>
+
+            <button type="button" class="reset-tune-btn" id="btn-reset-tune">Reset to Truth</button>
           </div>
         </details>
 
@@ -250,7 +403,15 @@
               <label class="toggle-check"><input type="checkbox" id="chk-layer-underbody" /> Underbody</label>
               <label class="toggle-check"><input type="checkbox" id="chk-layer-shadows" checked /> Shadows</label>
               <label class="toggle-check"><input type="checkbox" id="chk-touch-controls" /> Touch Controls</label>
+              <label class="toggle-check"><input type="checkbox" id="chk-perf-overlay" /> FPS Debug (P)</label>
             </div>
+
+            <div class="tuning-section-label">Camera</div>
+            <label class="slider-row">
+              <span>Cabin FOV</span>
+              <input type="range" id="tune-cabin-fov" min="45" max="110" step="1" value="68" />
+              <output id="val-cabin-fov">68°</output>
+            </label>
 
             <div class="tuning-section-label">Engine Animation</div>
             <div class="chip-row" id="engine-anim-modes">
@@ -278,6 +439,7 @@
             <div><kbd>O</kbd></div><span>Open / Close Hood</span>
             <div><kbd>H</kbd></div><span>Headlights</span>
             <div><kbd>N</kbd> / <kbd>K</kbd></div><span>Mute / Cold Start</span>
+            <div><kbd>P</kbd></div><span>FPS Debug Overlay</span>
             <div><kbd>Pad</kbd> LS/RT/LT</div><span>Steer / Gas / Brake</span>
             <div><kbd>Pad</kbd> LB/RB · RS</div><span>Shift · Orbit Cam</span>
             <div><kbd>R</kbd></div><span>Reset Car</span>
@@ -389,9 +551,29 @@
           <button type="button" class="touch-btn aux" id="touch-btn-sup">E+</button>
           <button type="button" class="touch-btn aux active" id="touch-btn-auto">AUTO</button>
         </div>
-        <div class="touch-main-row">
-          <button type="button" class="touch-btn steer" id="touch-btn-left" aria-label="Steer left">◀</button>
-          <button type="button" class="touch-btn steer" id="touch-btn-right" aria-label="Steer right">▶</button>
+        <div class="touch-main-row touch-steer-row" id="touch-steer-container">
+          <div class="touch-wheel" id="touch-wheel" role="slider" aria-label="Analog steering wheel" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
+            <div class="touch-wheel-rotor" id="touch-wheel-rotor">
+              <svg viewBox="0 0 120 120" class="touch-wheel-svg" aria-hidden="true">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(226,232,240,0.88)" stroke-width="11" />
+                <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(15,23,42,0.55)" stroke-width="2" />
+                <!-- 12 o'clock centering marker -->
+                <rect x="56" y="4" width="8" height="12" rx="2" fill="#f97316" />
+                <!-- 3-spoke GLI steering wheel arms -->
+                <path d="M16 56 L46 58 L46 66 L16 68 Z" fill="rgba(203,213,225,0.85)" />
+                <path d="M104 56 L74 58 L74 66 L104 68 Z" fill="rgba(203,213,225,0.85)" />
+                <path d="M55 72 L65 72 L63 105 L57 105 Z" fill="rgba(203,213,225,0.85)" />
+                <!-- Center hub -->
+                <circle cx="60" cy="60" r="17" fill="#0f172a" stroke="rgba(226,232,240,0.75)" stroke-width="2.5" />
+                <text x="60" y="64" text-anchor="middle" fill="#e2e8f0" font-size="9" font-weight="800" font-family="sans-serif">GLI</text>
+              </svg>
+            </div>
+            <span class="touch-wheel-deg" id="touch-wheel-deg">0°</span>
+          </div>
+          <div class="touch-steer-btns hidden" id="touch-steer-btns">
+            <button type="button" class="touch-btn steer" id="touch-btn-left" aria-label="Steer left">◀</button>
+            <button type="button" class="touch-btn steer" id="touch-btn-right" aria-label="Steer right">▶</button>
+          </div>
         </div>
       </div>
 
@@ -404,6 +586,32 @@
           <button type="button" class="touch-btn pedal brake" id="touch-btn-brake" aria-label="Brake">BRAKE</button>
           <button type="button" class="touch-btn pedal gas" id="touch-btn-gas" aria-label="Throttle">GAS</button>
         </div>
+      </div>
+    </div>
+
+    <div id="perf-overlay" class="perf-overlay hidden" aria-live="off">
+      <div class="perf-row perf-fps-row"><span id="perf-fps">-- FPS</span><span id="perf-ms">-- ms</span></div>
+      <div class="perf-row"><span>Calls</span><strong id="perf-calls">0</strong></div>
+      <div class="perf-row"><span>Tris</span><strong id="perf-tris">0</strong></div>
+      <div class="perf-row"><span>Geom/Tex</span><strong id="perf-mem">0 / 0</strong></div>
+      <div class="perf-row"><span>Progs</span><strong id="perf-progs">0</strong></div>
+      <div class="perf-row"><span>Mode</span><strong id="perf-mode">HIGH @ 1.0×</strong></div>
+      <div class="perf-row"><span>World</span><strong id="perf-world">PROVING</strong></div>
+      <div class="perf-row hidden" id="perf-heap-row"><span>JS Heap</span><strong id="perf-heap">-- MB</strong></div>
+    </div>
+
+    <!-- Parameter Help Modal -->
+    <div id="param-help-modal" class="help-modal hidden" role="dialog" aria-modal="true" aria-label="Parameter Help">
+      <div class="help-card">
+        <div class="help-header">
+          <div>
+            <div class="help-title">Simulation Parameter Guide</div>
+            <div class="help-subtitle">Mk5 VW Jetta GLI · 2.0T FSI BPY · 02Q / DQ250 DSG</div>
+          </div>
+          <button type="button" class="help-close-btn" id="btn-help-close" aria-label="Close help">×</button>
+        </div>
+        <input type="search" id="param-help-search" class="help-search" placeholder="Filter parameters (e.g., DSG, sway, boost, brake)…" />
+        <div id="param-help-list" class="help-list"></div>
       </div>
     </div>
 

@@ -1,158 +1,159 @@
 {
   "sourceBlend": "GLI Model7.blend",
   "modelFile": "gli_car.glb",
-  "scaleFactor": 0.669573,
+  "exportedAt": 1798443568,
+  "scaleFactor": 0.668285,
   "coordinateSystem": {
     "forward": "+Z",
     "up": "+Y",
     "left": "+X"
   },
   "dimensionsMeters": {
-    "width": 2.006,
-    "length": 4.7602,
-    "height": 1.4176,
+    "width": 2.0021,
+    "length": 4.751,
+    "height": 1.4148,
     "wheelbase": 2.578,
-    "frontTrack": 1.4916,
-    "rearTrack": 1.4916,
-    "wheelRadius": 0.3089,
-    "tireWidth": 0.2151,
-    "groundClearance": 0.1095
+    "frontTrack": 1.4888,
+    "rearTrack": 1.4888,
+    "wheelRadius": 0.3083,
+    "tireWidth": 0.2147,
+    "groundClearance": 0.1046
   },
   "wheels": {
     "Wheel_FL": {
       "position": [
-        0.74582,
-        0.30928,
+        0.74438,
+        0.30866,
         1.289
       ],
       "mountQuaternion": [
-        1.3e-05,
-        -0.003242,
-        -0.004134,
-        0.999986
+        1.8e-05,
+        -0.004476,
+        -0.003981,
+        0.999982
       ],
-      "radius": 0.30889,
-      "width": 0.21511,
-      "runoutMm": 0.301,
+      "radius": 0.3083,
+      "width": 0.21469,
+      "runoutMm": 0.3,
       "isFront": true,
       "isLeft": true
     },
     "Wheel_FR": {
       "position": [
-        -0.74582,
-        0.30928,
+        -0.74438,
+        0.30866,
         1.289
       ],
       "mountQuaternion": [
-        1.3e-05,
-        0.003242,
-        0.004134,
-        0.999986
+        1.8e-05,
+        0.004476,
+        0.003981,
+        0.999982
       ],
-      "radius": 0.30889,
-      "width": 0.21504,
-      "runoutMm": 0.301,
+      "radius": 0.3083,
+      "width": 0.21464,
+      "runoutMm": 0.3,
       "isFront": true,
       "isLeft": false
     },
     "Wheel_RL": {
       "position": [
-        0.74582,
-        0.30928,
+        0.74438,
+        0.30926,
         -1.289
       ],
       "mountQuaternion": [
-        -1.3e-05,
-        0.003242,
-        -0.004134,
-        0.999986
+        0.0,
+        -0.0,
+        -0.002372,
+        0.999997
       ],
-      "radius": 0.30889,
-      "width": 0.21508,
-      "runoutMm": 0.301,
+      "radius": 0.3083,
+      "width": 0.21469,
+      "runoutMm": 0.3,
       "isFront": false,
       "isLeft": true
     },
     "Wheel_RR": {
       "position": [
-        -0.74582,
-        0.30928,
+        -0.74438,
+        0.30926,
         -1.289
       ],
       "mountQuaternion": [
-        -1.3e-05,
-        -0.003242,
-        0.004134,
-        0.999986
+        0.0,
+        0.0,
+        0.002372,
+        0.999997
       ],
-      "radius": 0.30889,
-      "width": 0.21511,
+      "radius": 0.3083,
+      "width": 0.21463,
       "runoutMm": 0.3,
       "isFront": false,
       "isLeft": false
     }
   },
   "stats": {
-    "rawTriangles": 2443805,
-    "exportedTriangles": 797535,
-    "meshCount": 170,
+    "rawTriangles": 2496865,
+    "exportedTriangles": 816261,
+    "meshCount": 179,
     "highRes": false,
     "categories": {
       "exterior": {
         "meshCount": 37,
-        "rawTriangles": 704980,
-        "exportedTriangles": 367921
+        "rawTriangles": 678532,
+        "exportedTriangles": 351762
       },
       "interior": {
-        "meshCount": 29,
-        "rawTriangles": 332590,
-        "exportedTriangles": 167103
+        "meshCount": 33,
+        "rawTriangles": 424082,
+        "exportedTriangles": 191036
       },
       "interiorDetail": {
-        "meshCount": 11,
-        "rawTriangles": 170025,
-        "exportedTriangles": 32238
+        "meshCount": 6,
+        "rawTriangles": 77493,
+        "exportedTriangles": 18202
       },
       "exhaust": {
-        "meshCount": 5,
-        "rawTriangles": 25624,
-        "exportedTriangles": 21668
+        "meshCount": 6,
+        "rawTriangles": 39384,
+        "exportedTriangles": 35428
       },
       "engine": {
-        "meshCount": 14,
-        "rawTriangles": 277148,
-        "exportedTriangles": 69372
+        "meshCount": 15,
+        "rawTriangles": 277272,
+        "exportedTriangles": 69496
       },
       "underbody": {
-        "meshCount": 70,
+        "meshCount": 76,
         "rawTriangles": 245870,
-        "exportedTriangles": 68075
+        "exportedTriangles": 72074
       },
       "wheels": {
         "meshCount": 4,
-        "rawTriangles": 687568,
-        "exportedTriangles": 71158
+        "rawTriangles": 754128,
+        "exportedTriangles": 78159
       }
     }
   },
   "hood": {
     "pivot": [
       0.0,
-      0.92411,
-      1.2667
+      0.92228,
+      1.26647
     ],
     "openOffset": [
-      -0.0,
-      0.18375,
-      -0.05197
+      0.0,
+      0.0,
+      -0.0
     ],
-    "openAngleDeg": -53.13
+    "openAngleDeg": 0.0
   },
   "steeringWheel": {
     "position": [
-      0.34648,
-      0.87129,
-      0.39528
+      0.34581,
+      0.86956,
+      0.39673
     ],
     "mountQuaternion": [
       0.157776,
@@ -163,15 +164,46 @@
   },
   "interior": {
     "driverEyePosition": [
-      0.34648,
-      1.05498,
-      -0.10472
-    ]
+      0.35983,
+      1.12924,
+      -0.1158
+    ],
+    "driverEyePitchRad": -0.1597
   },
   "engineAnimation": {
-    "strokeMeters": 0.09008,
-    "crankRadiusMeters": 0.04504,
+    "strokeMeters": 0.09463,
+    "crankRadiusMeters": 0.04731,
     "conrodLengthMeters": 0.144,
     "camGearRatio": 0.5
+  },
+  "clusterNeedles": {
+    "rpm": {
+      "nodeName": "ClusterRpmNeedle",
+      "position": [
+        0.44001,
+        0.85872,
+        0.68509
+      ],
+      "mountQuaternion": [
+        0.122937,
+        0.688181,
+        0.125746,
+        0.703905
+      ]
+    },
+    "speed": {
+      "nodeName": "ClusterSpeedNeedle",
+      "position": [
+        0.25049,
+        0.85805,
+        0.68056
+      ],
+      "mountQuaternion": [
+        0.122937,
+        0.688181,
+        0.125746,
+        0.703905
+      ]
+    }
   }
 }

@@ -1,0 +1,778 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-28T01:05:34Z",
+  "generator": "simulation/tools/fit_vehicle_truth.py",
+  "vehicle": "Mk5 VW Jetta GLI 2.0T FSI (BPY Tuned)",
+  "active_tire_profile": "continental_sportcontact_225_45r17",
+  "reference_state": {
+    "description": "Curb + driver + half tank on dry asphalt",
+    "driver_kg": 75.0,
+    "passenger_kg": 0.0,
+    "cargo_kg": 0.0,
+    "fuel_frac": 0.5,
+    "surface": "dry_asphalt",
+    "rim_spec": "VW Classix 1K0601025AN8Z8KT (17x7J ET54)"
+  },
+  "scopes": {
+    "geometry": {
+      "wheelbaseM": {
+        "value": 2.578,
+        "sigma": 0.002,
+        "unit": "m",
+        "scope": "geometry",
+        "tier": "frozen",
+        "prior_mean": 2.578,
+        "prior_sigma": 0.002,
+        "ci95": [
+          2.57408,
+          2.58192
+        ],
+        "shrinkage_pct": 0.0,
+        "sources": [
+          "OEM_A5_1K"
+        ],
+        "notes": "Mk5 Jetta GLI factory wheelbase locked during export."
+      },
+      "frontTrackM": {
+        "value": 1.4968,
+        "sigma": 0.00929,
+        "unit": "m",
+        "scope": "geometry",
+        "tier": "calibrated",
+        "prior_mean": 1.514,
+        "prior_sigma": 0.015,
+        "ci95": [
+          1.47859,
+          1.515
+        ],
+        "shrinkage_pct": 38.1,
+        "sources": [
+          "GLI_Model7.blend",
+          "viofo_a329s_2026_1127_113506"
+        ],
+        "notes": "Front track center-to-center; Classix ET54 + GLI Model7.blend tightens."
+      },
+      "rearTrackM": {
+        "value": 1.4968,
+        "sigma": 0.00929,
+        "unit": "m",
+        "scope": "geometry",
+        "tier": "calibrated",
+        "prior_mean": 1.514,
+        "prior_sigma": 0.015,
+        "ci95": [
+          1.47859,
+          1.515
+        ],
+        "shrinkage_pct": 38.1,
+        "sources": [
+          "GLI_Model7.blend",
+          "viofo_a329s_2026_1127_113506"
+        ],
+        "notes": "Rear track center-to-center; Classix ET54 + GLI Model7.blend tightens."
+      }
+    },
+    "chassis": {
+      "massKg": {
+        "value": 1542.52,
+        "sigma": 54.94,
+        "unit": "kg",
+        "scope": "chassis",
+        "tier": "prior_estimate",
+        "prior_mean": 1540.0,
+        "prior_sigma": 55.0,
+        "ci95": [
+          1434.83,
+          1650.21
+        ],
+        "shrinkage_pct": 0.1,
+        "sources": [
+          "viofo_a329s_2026_1127_113506"
+        ],
+        "notes": "Curb ~1465 kg + driver + half tank; CAT scale shrinks to \u00b15 kg."
+      },
+      "frontWeightBias": {
+        "value": 0.6,
+        "sigma": 0.02,
+        "unit": "frac",
+        "scope": "chassis",
+        "tier": "prior_estimate",
+        "prior_mean": 0.6,
+        "prior_sigma": 0.02,
+        "ci95": [
+          0.5608,
+          0.6392
+        ],
+        "shrinkage_pct": 0.0,
+        "sources": [
+          "prior_est"
+        ],
+        "notes": "Typical Mk5 GLI 6MT FWD distribution; CAT axle weights shrink to \u00b10.005."
+      },
+      "cgHeightM": {
+        "value": 0.50516,
+        "sigma": 0.04471,
+        "unit": "m",
+        "scope": "chassis",
+        "tier": "prior_estimate",
+        "prior_mean": 0.5,
+        "prior_sigma": 0.045,
+        "ci95": [
+          0.41753,
+          0.59279
+        ],
+        "shrinkage_pct": 0.6,
+        "sources": [
+          "viofo_a329s_2026_1127_113506"
+        ],
+        "notes": "Largest unmeasured driver of roll & pitch gradient; tighten via IMU + spring rates."
+      },
+      "frontSpringRate": {
+        "value": 35538.88,
+        "sigma": 6484.17,
+        "unit": "N/m",
+        "scope": "chassis",
+        "tier": "prior_estimate",
+        "prior_mean": 36000.0,
+        "prior_sigma": 6500.0,
+        "ci95": [
+          22829.91,
+          48247.86
+        ],
+        "shrinkage_pct": 0.2,
+        "sources": [
+          "viofo_a329s_2026_1127_113506"
+        ],
+        "notes": "Effective front corner wheel rate; ballast fender-to-hub test shrinks to \u00b11800 N/m."
+      },
+      "rearSpringRate": {
+        "value": 29669.96,
+        "sigma": 5490.44,
+        "unit": "N/m",
+        "scope": "chassis",
+        "tier": "prior_estimate",
+        "prior_mean": 30000.0,
+        "prior_sigma": 5500.0,
+        "ci95": [
+          18908.7,
+          40431.22
+        ],
+        "shrinkage_pct": 0.2,
+        "sources": [
+          "viofo_a329s_2026_1127_113506"
+        ],
+        "notes": "Effective rear corner wheel rate; ballast trunk test shrinks to \u00b11500 N/m."
+      },
+      "frontAntiRollStiffness": {
+        "value": 15557.53,
+        "sigma": 4478.78,
+        "unit": "N/m",
+        "scope": "chassis",
+        "tier": "prior_estimate",
+        "prior_mean": 16000.0,
+        "prior_sigma": 4500.0,
+        "ci95": [
+          6779.11,
+          24335.94
+        ],
+        "shrinkage_pct": 0.5,
+        "sources": [
+          "viofo_a329s_2026_1127_113506"
+        ],
+        "notes": "Equivalent differential front wheel stiffness; tighten via steady-state skidpad roll."
+      },
+      "rearAntiRollStiffness": {
+        "value": 10732.56,
+        "sigma": 3490.1,
+        "unit": "N/m",
+        "scope": "chassis",
+        "tier": "prior_estimate",
+        "prior_mean": 11000.0,
+        "prior_sigma": 3500.0,
+        "ci95": [
+          3891.97,
+          17573.15
+        ],
+        "shrinkage_pct": 0.3,
+        "sources": [
+          "viofo_a329s_2026_1127_113506"
+        ],
+        "notes": "Equivalent differential rear wheel stiffness; tighten via skidpad understeer balance."
+      },
+      "bumpDampingScale": {
+        "value": 1.0,
+        "sigma": 0.25,
+        "unit": "mult",
+        "scope": "chassis",
+        "tier": "prior_estimate",
+        "prior_mean": 1.0,
+        "prior_sigma": 0.25,
+        "ci95": [
+          0.51,
+          1.49
+        ],
+        "shrinkage_pct": 0.0,
+        "sources": [
+          "prior_est"
+        ],
+        "notes": "Needs single speed-bump impulse test with 200 Hz ESP32-S3 IMU."
+      },
+      "reboundDampingScale": {
+        "value": 1.0,
+        "sigma": 0.25,
+        "unit": "mult",
+        "scope": "chassis",
+        "tier": "prior_estimate",
+        "prior_mean": 1.0,
+        "prior_sigma": 0.25,
+        "ci95": [
+          0.51,
+          1.49
+        ],
+        "shrinkage_pct": 0.0,
+        "sources": [
+          "prior_est"
+        ],
+        "notes": "Needs single speed-bump ringdown test with 200 Hz ESP32-S3 IMU."
+      },
+      "dragCoeff": {
+        "value": 0.31,
+        "sigma": 0.032,
+        "unit": "Cd",
+        "scope": "chassis",
+        "tier": "prior_estimate",
+        "prior_mean": 0.31,
+        "prior_sigma": 0.032,
+        "ci95": [
+          0.24728,
+          0.37272
+        ],
+        "shrinkage_pct": 0.0,
+        "sources": [
+          "prior_est"
+        ],
+        "notes": "Aero drag coefficient; separate from Crr via bi-directional neutral coastdown."
+      },
+      "frontalAreaM2": {
+        "value": 2.22,
+        "sigma": 0.0634,
+        "unit": "m^2",
+        "scope": "chassis",
+        "tier": "calibrated",
+        "prior_mean": 2.22,
+        "prior_sigma": 0.15,
+        "ci95": [
+          2.0957,
+          2.3443
+        ],
+        "shrinkage_pct": 57.7,
+        "sources": [
+          "GLI_Model7.blend"
+        ],
+        "notes": "Frontal area cross-checked against exported 2.006 m x 1.418 m envelope."
+      },
+      "frontBrakeBias": {
+        "value": 0.68,
+        "sigma": 0.045,
+        "unit": "frac",
+        "scope": "chassis",
+        "tier": "prior_estimate",
+        "prior_mean": 0.68,
+        "prior_sigma": 0.045,
+        "ci95": [
+          0.5918,
+          0.7682
+        ],
+        "shrinkage_pct": 0.0,
+        "sources": [
+          "prior_est"
+        ],
+        "notes": "Needs MK60 G201 brake pressure + 4x wheel speeds on closed pad."
+      },
+      "maxBrakeTorquePerWheel": {
+        "value": 2650.0,
+        "sigma": 380.0,
+        "unit": "Nm",
+        "scope": "chassis",
+        "tier": "prior_estimate",
+        "prior_mean": 2650.0,
+        "prior_sigma": 380.0,
+        "ci95": [
+          1905.2,
+          3394.8
+        ],
+        "shrinkage_pct": 0.0,
+        "sources": [
+          "prior_est"
+        ],
+        "notes": "Pad friction & rotor temp dependent; calibrate with G201 + IMU decel."
+      }
+    },
+    "powertrain": {
+      "peakBoostPsi": {
+        "value": 17.95,
+        "sigma": 0.45,
+        "unit": "PSI",
+        "scope": "powertrain",
+        "tier": "calibrated",
+        "prior_mean": 10.5,
+        "prior_sigma": 4.0,
+        "ci95": [
+          17.06,
+          18.84
+        ],
+        "shrinkage_pct": 88.7,
+        "sources": [
+          "VCDS_G31_log"
+        ],
+        "notes": "Pre-throttle G31 MAP sensor reading (ambient barometric subtracted)."
+      },
+      "peakMafGs": {
+        "value": 202.41,
+        "sigma": 5.1,
+        "unit": "g/s",
+        "scope": "powertrain",
+        "tier": "calibrated",
+        "prior_mean": 155.0,
+        "prior_sigma": 25.0,
+        "ci95": [
+          192.41,
+          212.41
+        ],
+        "shrinkage_pct": 79.6,
+        "sources": [
+          "VCDS_G70_log"
+        ],
+        "notes": "G70 mass airflow sensor peak."
+      },
+      "peakTorqueNm": {
+        "value": 342.91,
+        "sigma": 28.39,
+        "unit": "Nm",
+        "scope": "powertrain",
+        "tier": "calibrated",
+        "prior_mean": 280.0,
+        "prior_sigma": 50.0,
+        "ci95": [
+          287.28,
+          398.55
+        ],
+        "shrinkage_pct": 43.2,
+        "sources": [
+          "VCDS_MAF+accel_blend"
+        ],
+        "notes": "Peak flywheel torque blended from accel + MAF anchor."
+      },
+      "drivetrainEfficiency": {
+        "value": 0.88,
+        "sigma": 0.03,
+        "unit": "frac",
+        "scope": "powertrain",
+        "tier": "prior_estimate",
+        "prior_mean": 0.88,
+        "prior_sigma": 0.03,
+        "ci95": [
+          0.8212,
+          0.9388
+        ],
+        "shrinkage_pct": 0.0,
+        "sources": [
+          "prior_est"
+        ],
+        "notes": "Typical FWD manual transaxle efficiency (0.85-0.91)."
+      },
+      "shiftDurationS": {
+        "value": 0.4023,
+        "sigma": 0.0811,
+        "unit": "s",
+        "scope": "powertrain",
+        "tier": "calibrated",
+        "prior_mean": 0.3,
+        "prior_sigma": 0.12,
+        "ci95": [
+          0.2435,
+          0.5612
+        ],
+        "shrinkage_pct": 32.4,
+        "sources": [
+          "VCDS_WOT_gaps"
+        ],
+        "notes": "Manual 02Q upshift gap duration."
+      },
+      "boostSpoolRate": {
+        "value": 3.06,
+        "sigma": 0.47,
+        "unit": "1/s",
+        "scope": "powertrain",
+        "tier": "calibrated",
+        "prior_mean": 3.6,
+        "prior_sigma": 1.0,
+        "ci95": [
+          2.15,
+          3.97
+        ],
+        "shrinkage_pct": 53.4,
+        "sources": [
+          "VCDS_G31_transients"
+        ],
+        "notes": "First-order boost spool rate constant."
+      },
+      "boostBleedRate": {
+        "value": 6.21,
+        "sigma": 1.9,
+        "unit": "1/s",
+        "scope": "powertrain",
+        "tier": "calibrated",
+        "prior_mean": 7.5,
+        "prior_sigma": 2.2,
+        "ci95": [
+          2.48,
+          9.93
+        ],
+        "shrinkage_pct": 13.6,
+        "sources": [
+          "VCDS_lift_est"
+        ],
+        "notes": "Diverter-valve bleed decay constant."
+      }
+    },
+    "environment": {
+      "airDensity": {
+        "value": 1.1159,
+        "sigma": 0.0267,
+        "unit": "kg/m^3",
+        "scope": "environment",
+        "tier": "calibrated",
+        "prior_mean": 1.225,
+        "prior_sigma": 0.08,
+        "ci95": [
+          1.0636,
+          1.1682
+        ],
+        "shrinkage_pct": 66.6,
+        "sources": [
+          "VCDS_910mbar_860m"
+        ],
+        "notes": "Ambient air density (elevation & temperature dependent)."
+      },
+      "ambientPressureMbar": {
+        "value": 912.41,
+        "sigma": 12.14,
+        "unit": "mbar",
+        "scope": "environment",
+        "tier": "calibrated",
+        "prior_mean": 1013.25,
+        "prior_sigma": 65.0,
+        "ci95": [
+          888.61,
+          936.21
+        ],
+        "shrinkage_pct": 81.3,
+        "sources": [
+          "VCDS_910mbar_860m"
+        ],
+        "notes": "Local ambient barometric pressure (altitude reference)."
+      }
+    }
+  },
+  "tire_profiles": {
+    "continental_sportcontact_225_45r17": {
+      "label": "Continental SportContact 225/45R17",
+      "tire_spec": "225/45R17",
+      "tire_model": "Continental SportContact",
+      "unloaded_radius_m": 0.31715,
+      "mesh_radius_m": 0.3089,
+      "params": {
+        "wheelRadiusM": {
+          "value": 0.31169,
+          "sigma": 0.00349,
+          "unit": "m",
+          "scope": "tire_profile",
+          "tier": "calibrated",
+          "prior_mean": 0.31715,
+          "prior_sigma": 0.008,
+          "ci95": [
+            0.30484,
+            0.31853
+          ],
+          "shrinkage_pct": 56.4,
+          "sources": [
+            "GLI_Model7.blend",
+            "VCDS_02Q_log"
+          ],
+          "notes": "Loaded rolling radius (225/45R17 Continental SportContact) cross-checked across 02Q gears 2-6."
+        },
+        "tireMuPeak": {
+          "value": 1.18,
+          "sigma": 0.14,
+          "unit": "mu",
+          "scope": "tire_profile",
+          "tier": "prior_estimate",
+          "prior_mean": 1.18,
+          "prior_sigma": 0.14,
+          "ci95": [
+            0.9056,
+            1.4544
+          ],
+          "shrinkage_pct": 0.0,
+          "sources": [
+            "prior_est"
+          ],
+          "notes": "Dry peak mu for Continental SportContact 225/45R17 (road temp & wear dependent)."
+        },
+        "rollingResistanceCoeff": {
+          "value": 0.013,
+          "sigma": 0.0028,
+          "unit": "Crr",
+          "scope": "tire_profile",
+          "tier": "prior_estimate",
+          "prior_mean": 0.013,
+          "prior_sigma": 0.0028,
+          "ci95": [
+            0.00751,
+            0.01849
+          ],
+          "shrinkage_pct": 0.0,
+          "sources": [
+            "prior_est"
+          ],
+          "notes": "Separated from aero drag via bi-directional neutral coastdown."
+        }
+      }
+    }
+  },
+  "diagnostics": {
+    "observation_count_total": 22,
+    "observation_count_active": 21,
+    "observation_count_excluded": 1,
+    "solver_status": "converged",
+    "solver_message": "`ftol` termination condition is satisfied.",
+    "nfev": 10,
+    "loss": "soft_l1",
+    "f_scale": 1.5,
+    "outlier_z_threshold": 2.5,
+    "chi2_obs": 7.227,
+    "dof": 21,
+    "chi2_reduced": 0.344,
+    "outliers": [],
+    "skipped": [
+      {
+        "id": "vcds_02q_g1_krpm_per_ms",
+        "reason": "clutch_slip_launch_skew"
+      }
+    ],
+    "top_correlations": [],
+    "observations": [
+      {
+        "id": "oem_a5_wheelbase",
+        "kind": "direct_param",
+        "observed": 2.578,
+        "predicted": 2.578,
+        "sigma": 0.002,
+        "z": 0.0,
+        "robust_weight": 1.0,
+        "outlier": false
+      },
+      {
+        "id": "blend_model7_front_track",
+        "kind": "direct_param",
+        "observed": 1.4916,
+        "predicted": 1.4968,
+        "sigma": 0.009,
+        "z": 0.577,
+        "robust_weight": 0.933,
+        "outlier": false
+      },
+      {
+        "id": "blend_model7_rear_track",
+        "kind": "direct_param",
+        "observed": 1.4916,
+        "predicted": 1.4968,
+        "sigma": 0.009,
+        "z": 0.577,
+        "robust_weight": 0.933,
+        "outlier": false
+      },
+      {
+        "id": "blend_model7_frontal_area",
+        "kind": "direct_param",
+        "observed": 2.22,
+        "predicted": 2.22,
+        "sigma": 0.07,
+        "z": 0.0,
+        "robust_weight": 1.0,
+        "outlier": false
+      },
+      {
+        "id": "blend_model7_mesh_wheel_radius",
+        "kind": "wheel_radius_m",
+        "observed": 0.3089,
+        "predicted": 0.31169,
+        "sigma": 0.007,
+        "z": 0.398,
+        "robust_weight": 0.967,
+        "outlier": false
+      },
+      {
+        "id": "vcds_02q_g2_krpm_per_ms",
+        "kind": "k_rpm_per_ms",
+        "observed": 252.737,
+        "predicted": 252.18056,
+        "sigma": 5.0,
+        "z": -0.111,
+        "robust_weight": 0.997,
+        "outlier": false
+      },
+      {
+        "id": "vcds_02q_g3_krpm_per_ms",
+        "kind": "k_rpm_per_ms",
+        "observed": 176.387,
+        "predicted": 177.50515,
+        "sigma": 5.0,
+        "z": 0.224,
+        "robust_weight": 0.989,
+        "outlier": false
+      },
+      {
+        "id": "vcds_02q_g4_krpm_per_ms",
+        "kind": "k_rpm_per_ms",
+        "observed": 132.765,
+        "predicted": 131.46739,
+        "sigma": 5.0,
+        "z": -0.26,
+        "robust_weight": 0.985,
+        "outlier": false
+      },
+      {
+        "id": "vcds_02q_g5_krpm_per_ms",
+        "kind": "k_rpm_per_ms",
+        "observed": 104.405,
+        "predicted": 104.79212,
+        "sigma": 5.0,
+        "z": 0.077,
+        "robust_weight": 0.999,
+        "outlier": false
+      },
+      {
+        "id": "vcds_02q_g6_krpm_per_ms",
+        "kind": "k_rpm_per_ms",
+        "observed": 87.497,
+        "predicted": 86.25489,
+        "sigma": 5.0,
+        "z": -0.248,
+        "robust_weight": 0.987,
+        "outlier": false
+      },
+      {
+        "id": "vcds_ambient_pressure",
+        "kind": "direct_param",
+        "observed": 910.0,
+        "predicted": 912.41032,
+        "sigma": 12.0,
+        "z": 0.201,
+        "robust_weight": 0.991,
+        "outlier": false
+      },
+      {
+        "id": "vcds_air_density",
+        "kind": "direct_param",
+        "observed": 1.10712,
+        "predicted": 1.11586,
+        "sigma": 0.026,
+        "z": 0.336,
+        "robust_weight": 0.976,
+        "outlier": false
+      },
+      {
+        "id": "vcds_g31_peak_boost",
+        "kind": "direct_param",
+        "observed": 18.01,
+        "predicted": 17.95063,
+        "sigma": 0.45,
+        "z": -0.132,
+        "robust_weight": 0.996,
+        "outlier": false
+      },
+      {
+        "id": "vcds_g70_peak_maf",
+        "kind": "direct_param",
+        "observed": 203.6,
+        "predicted": 202.4088,
+        "sigma": 5.0,
+        "z": -0.238,
+        "robust_weight": 0.988,
+        "outlier": false
+      },
+      {
+        "id": "vcds_peak_torque_blend",
+        "kind": "direct_param",
+        "observed": 357.9,
+        "predicted": 342.91331,
+        "sigma": 27.0,
+        "z": -0.555,
+        "robust_weight": 0.938,
+        "outlier": false
+      },
+      {
+        "id": "vcds_02q_shift_duration",
+        "kind": "direct_param",
+        "observed": 0.45,
+        "predicted": 0.40234,
+        "sigma": 0.085,
+        "z": -0.561,
+        "robust_weight": 0.937,
+        "outlier": false
+      },
+      {
+        "id": "vcds_boost_spool_rate",
+        "kind": "direct_param",
+        "observed": 2.93,
+        "predicted": 3.05908,
+        "sigma": 0.5,
+        "z": 0.258,
+        "robust_weight": 0.986,
+        "outlier": false
+      },
+      {
+        "id": "vcds_boost_bleed_rate",
+        "kind": "direct_param",
+        "observed": 4.5,
+        "predicted": 6.20755,
+        "sigma": 2.5,
+        "z": 0.683,
+        "robust_weight": 0.91,
+        "outlier": false
+      },
+      {
+        "id": "dashcam_2026_1127_113506_turn1_roll",
+        "kind": "roll_gradient_deg_per_g",
+        "observed": 11.388,
+        "predicted": 3.31821,
+        "sigma": 3.722,
+        "z": -2.168,
+        "robust_weight": 0.569,
+        "outlier": false
+      },
+      {
+        "id": "dashcam_2026_1127_113506_turn2_roll",
+        "kind": "roll_gradient_deg_per_g",
+        "observed": 2.684,
+        "predicted": 3.31821,
+        "sigma": 3.219,
+        "z": 0.197,
+        "robust_weight": 0.991,
+        "outlier": false
+      },
+      {
+        "id": "dashcam_2026_1127_113506_turn3_roll",
+        "kind": "roll_gradient_deg_per_g",
+        "observed": 4.009,
+        "predicted": 3.31821,
+        "sigma": 2.416,
+        "z": -0.286,
+        "robust_weight": 0.982,
+        "outlier": false
+      }
+    ]
+  }
+}
