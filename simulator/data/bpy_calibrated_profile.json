@@ -1,7 +1,7 @@
 {
   "vehicle": "Mk5 VW Jetta GLI 2.0T FSI (BPY Tuned)",
   "transmission": "VW 02Q 6-Speed Manual (dual final drive)",
-  "sourceCsv": "combined.txt range 0 to 149248.csv",
+  "sourceCsv": "calibration_log.csv",
   "sampleCount": 149248,
   "durationSeconds": 1220.1,
   "distanceKm": 20.67,
@@ -148,42 +148,5 @@
     "maxSpeedMph": 96.8,
     "roadVertRmsMs2": 1.085
   },
-  "bookmarks": [
-    {
-      "label": "Drive Start",
-      "startSec": 150.0,
-      "endSec": 240.0,
-      "summary": "70 mph \u00b7 6517 RPM \u00b7 +14.7 PSI"
-    },
-    {
-      "label": "Peak Boost Pull",
-      "startSec": 359.8,
-      "endSec": 387.8,
-      "summary": "65 mph \u00b7 6158 RPM \u00b7 +18.0 PSI"
-    },
-    {
-      "label": "Top Speed Highway Run",
-      "startSec": 659.7,
-      "endSec": 691.7,
-      "summary": "97 mph \u00b7 5719 RPM \u00b7 +16.7 PSI"
-    },
-    {
-      "label": "Redline Pull",
-      "startSec": 852.0,
-      "endSec": 878.0,
-      "summary": "71 mph \u00b7 6559 RPM \u00b7 +17.5 PSI"
-    },
-    {
-      "label": "Hardest Corner",
-      "startSec": 843.7,
-      "endSec": 869.7,
-      "summary": "71 mph \u00b7 6559 RPM \u00b7 +15.5 PSI"
-    },
-    {
-      "label": "Hardest Braking Zone",
-      "startSec": 1133.3,
-      "endSec": 1159.3,
-      "summary": "58 mph \u00b7 4520 RPM \u00b7 +4.9 PSI"
-    }
-  ]
+  "bookmarks": []
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-28T01:05:35Z",
+  "generated_utc": "2026-12-29T06:06:02Z",
   "source_truth": "public/data/vehicle_truth.json",
   "vehicle": "Mk5 VW Jetta GLI 2.0T FSI (BPY Tuned)",
   "hardware_locked": {
@@ -15,11 +15,11 @@
     "tire_model": "Continental SportContact",
     "rim_spec": "VW Classix 1K0601025AN8Z8KT (17x7J ET54)",
     "unloaded_theoretical_r_m": 0.31715,
-    "mesh_model_r_m": 0.3089,
+    "mesh_model_r_m": 0.3083,
     "implied_loaded_r_mean_m": 0.31068,
     "implied_loaded_r_std_m": 0.00272,
     "implied_loaded_r_se_m": 0.00121,
-    "mesh_minus_implied_mm": -1.78,
+    "mesh_minus_implied_mm": -2.38,
     "typical_loaded_deflection_pct": 2.04,
     "per_gear": [
       {
@@ -94,17 +94,18 @@
       "tier": "calibrated",
       "prior_mean": 1.514,
       "prior_sigma": 0.015,
-      "post_mean": 1.4968,
+      "post_mean": 1.49679,
       "post_sigma": 0.00929,
       "sources": [
         "GLI_Model7.blend",
-        "viofo_a329s_2026_1127_113506"
+        "viofo_a329s_2026_1127_113506",
+        "viofo_a329s_2026_1116_164519"
       ],
       "notes": "Front track center-to-center; Classix ET54 + GLI Model7.blend tightens.",
       "rel_sigma_pct": 0.62,
       "ci95": [
-        1.47859,
-        1.51501
+        1.47858,
+        1.515
       ],
       "shrinkage_pct": 38.1
     },
@@ -115,18 +116,19 @@
       "tier": "prior_estimate",
       "prior_mean": 1540.0,
       "prior_sigma": 55.0,
-      "post_mean": 1542.52,
-      "post_sigma": 54.94,
+      "post_mean": 1542.61,
+      "post_sigma": 54.89,
       "sources": [
-        "viofo_a329s_2026_1127_113506"
+        "viofo_a329s_2026_1127_113506",
+        "viofo_a329s_2026_1116_164519"
       ],
       "notes": "Curb ~1465 kg + driver + half tank; CAT scale shrinks to \u00b15 kg.",
       "rel_sigma_pct": 3.56,
       "ci95": [
-        1434.8376,
-        1650.2024
+        1435.0256,
+        1650.1944
       ],
-      "shrinkage_pct": 0.1
+      "shrinkage_pct": 0.2
     },
     {
       "name": "frontWeightBias",
@@ -155,18 +157,19 @@
       "tier": "prior_estimate",
       "prior_mean": 0.5,
       "prior_sigma": 0.045,
-      "post_mean": 0.50516,
-      "post_sigma": 0.04471,
+      "post_mean": 0.50534,
+      "post_sigma": 0.04444,
       "sources": [
-        "viofo_a329s_2026_1127_113506"
+        "viofo_a329s_2026_1127_113506",
+        "viofo_a329s_2026_1116_164519"
       ],
       "notes": "Largest unmeasured driver of roll & pitch gradient; tighten via IMU + spring rates.",
-      "rel_sigma_pct": 8.85,
+      "rel_sigma_pct": 8.79,
       "ci95": [
-        0.41753,
-        0.59279
+        0.41824,
+        0.59244
       ],
-      "shrinkage_pct": 0.6
+      "shrinkage_pct": 1.2
     },
     {
       "name": "frontSpringRate",
@@ -175,18 +178,19 @@
       "tier": "prior_estimate",
       "prior_mean": 36000.0,
       "prior_sigma": 6500.0,
-      "post_mean": 35538.88,
-      "post_sigma": 6484.17,
+      "post_mean": 35522.54,
+      "post_sigma": 6469.48,
       "sources": [
-        "viofo_a329s_2026_1127_113506"
+        "viofo_a329s_2026_1127_113506",
+        "viofo_a329s_2026_1116_164519"
       ],
       "notes": "Effective front corner wheel rate; ballast fender-to-hub test shrinks to \u00b11800 N/m.",
-      "rel_sigma_pct": 18.25,
+      "rel_sigma_pct": 18.21,
       "ci95": [
-        22829.9068,
-        48247.8532
+        22842.3592,
+        48202.7208
       ],
-      "shrinkage_pct": 0.2
+      "shrinkage_pct": 0.5
     },
     {
       "name": "rearSpringRate",
@@ -195,18 +199,19 @@
       "tier": "prior_estimate",
       "prior_mean": 30000.0,
       "prior_sigma": 5500.0,
-      "post_mean": 29669.96,
-      "post_sigma": 5490.44,
+      "post_mean": 29658.26,
+      "post_sigma": 5481.57,
       "sources": [
-        "viofo_a329s_2026_1127_113506"
+        "viofo_a329s_2026_1127_113506",
+        "viofo_a329s_2026_1116_164519"
       ],
       "notes": "Effective rear corner wheel rate; ballast trunk test shrinks to \u00b11500 N/m.",
-      "rel_sigma_pct": 18.51,
+      "rel_sigma_pct": 18.48,
       "ci95": [
-        18908.6976,
-        40431.2224
+        18914.3828,
+        40402.1372
       ],
-      "shrinkage_pct": 0.2
+      "shrinkage_pct": 0.3
     },
     {
       "name": "frontAntiRollStiffness",
@@ -215,18 +220,19 @@
       "tier": "prior_estimate",
       "prior_mean": 16000.0,
       "prior_sigma": 4500.0,
-      "post_mean": 15557.53,
-      "post_sigma": 4478.78,
+      "post_mean": 15541.81,
+      "post_sigma": 4459.08,
       "sources": [
-        "viofo_a329s_2026_1127_113506"
+        "viofo_a329s_2026_1127_113506",
+        "viofo_a329s_2026_1116_164519"
       ],
       "notes": "Equivalent differential front wheel stiffness; tighten via steady-state skidpad roll.",
-      "rel_sigma_pct": 28.79,
+      "rel_sigma_pct": 28.69,
       "ci95": [
-        6779.1212,
-        24335.9388
+        6802.0132,
+        24281.6068
       ],
-      "shrinkage_pct": 0.5
+      "shrinkage_pct": 0.9
     },
     {
       "name": "rearAntiRollStiffness",
@@ -235,18 +241,19 @@
       "tier": "prior_estimate",
       "prior_mean": 11000.0,
       "prior_sigma": 3500.0,
-      "post_mean": 10732.56,
-      "post_sigma": 3490.1,
+      "post_mean": 10723.07,
+      "post_sigma": 3480.91,
       "sources": [
-        "viofo_a329s_2026_1127_113506"
+        "viofo_a329s_2026_1127_113506",
+        "viofo_a329s_2026_1116_164519"
       ],
       "notes": "Equivalent differential rear wheel stiffness; tighten via skidpad understeer balance.",
-      "rel_sigma_pct": 32.52,
+      "rel_sigma_pct": 32.46,
       "ci95": [
-        3891.964,
-        17573.156
+        3900.4864,
+        17545.6536
       ],
-      "shrinkage_pct": 0.3
+      "shrinkage_pct": 0.5
     },
     {
       "name": "bumpDampingScale",
@@ -592,31 +599,31 @@
   ],
   "monte_carlo_propagation": {
     "roll_deg_per_g": {
-      "mean": 3.36,
-      "std": 0.534,
-      "p025": 2.46,
+      "mean": 3.364,
+      "std": 0.532,
+      "p025": 2.465,
       "p975": 4.551,
-      "rel_sigma_pct": 15.89,
+      "rel_sigma_pct": 15.83,
       "variance_pct": {
-        "cgHeightM": 31.5,
+        "cgHeightM": 31.3,
         "frontAntiRollStiffness": 24.1,
-        "rearAntiRollStiffness": 14.5,
-        "frontSpringRate": 12.6,
-        "rearSpringRate": 9.1,
+        "rearAntiRollStiffness": 14.6,
+        "frontSpringRate": 12.7,
+        "rearSpringRate": 9.2,
         "massKg": 5.0,
         "frontTrackM": 0.6
       }
     },
     "pitch_deg_per_g": {
-      "mean": 2.053,
-      "std": 0.342,
-      "p025": 1.489,
+      "mean": 2.054,
+      "std": 0.341,
+      "p025": 1.492,
       "p975": 2.824,
-      "rel_sigma_pct": 16.67,
+      "rel_sigma_pct": 16.62,
       "variance_pct": {
         "frontSpringRate": 37.2,
-        "cgHeightM": 28.3,
-        "rearSpringRate": 26.9,
+        "cgHeightM": 28.1,
+        "rearSpringRate": 27.0,
         "massKg": 4.5
       }
     },
@@ -661,24 +668,24 @@
       "mean": 1.39,
       "std": 0.134,
       "p025": 1.117,
-      "p975": 1.644,
-      "rel_sigma_pct": 9.63
+      "p975": 1.643,
+      "rel_sigma_pct": 9.61
     },
     "rear_bounce_freq_hz": {
-      "mean": 1.557,
+      "mean": 1.556,
       "std": 0.155,
       "p025": 1.238,
-      "p975": 1.844,
-      "rel_sigma_pct": 9.99
+      "p975": 1.843,
+      "rel_sigma_pct": 9.98
     }
   },
   "roll_gradient_bayes_update": {
-    "prior_mean": 3.36,
-    "prior_sigma": 0.534,
-    "obs_count_used": 2,
-    "post_mean": 3.372,
-    "post_sigma": 0.515,
-    "shrinkage_pct": 3.6
+    "prior_mean": 3.364,
+    "prior_sigma": 0.532,
+    "obs_count_used": 3,
+    "post_mean": 3.454,
+    "post_sigma": 0.508,
+    "shrinkage_pct": 4.5
   },
   "dashcam_empirical_residuals": {
     "trio_id": "2026_1127_113506",
@@ -734,24 +741,24 @@
       {
         "label": "Turn 1 (t=84..90s)",
         "peak_lat_g": 0.436,
-        "delta_roll_deg": -4.96,
-        "roll_deg_per_g": 11.39,
+        "delta_roll_deg": -3.01,
+        "roll_deg_per_g": 6.92,
         "obs_sigma_deg_per_g": 3.72,
-        "excluded_outlier": true
+        "excluded_outlier": false
       },
       {
         "label": "Turn 2 (t=130..135s)",
         "peak_lat_g": 0.506,
-        "delta_roll_deg": -1.36,
-        "roll_deg_per_g": 2.68,
+        "delta_roll_deg": 1.69,
+        "roll_deg_per_g": 3.35,
         "obs_sigma_deg_per_g": 3.22,
         "excluded_outlier": false
       },
       {
         "label": "Turn 3 (t=170..175s)",
         "peak_lat_g": 0.684,
-        "delta_roll_deg": 2.74,
-        "roll_deg_per_g": 4.01,
+        "delta_roll_deg": 2.67,
+        "roll_deg_per_g": 3.9,
         "obs_sigma_deg_per_g": 2.42,
         "excluded_outlier": false
       }
@@ -773,8 +780,8 @@
       "targets": "massKg, frontWeightBias",
       "effort": "Low effort (30 min, zero risk)",
       "expected_sigma_reduction": {
-        "roll_deg_per_g": "-2.4% \u03c3 (0.534 -> 0.521)",
-        "pitch_deg_per_g": "-2.0% \u03c3 (0.342 -> 0.335)",
+        "roll_deg_per_g": "-2.3% \u03c3 (0.532 -> 0.520)",
+        "pitch_deg_per_g": "-2.1% \u03c3 (0.341 -> 0.334)",
         "peak_2nd_gear_accel_g": "-5.9% \u03c3 (0.051 -> 0.048)",
         "highway_70mph_power_hp": "-0.7% \u03c3 (2.491 -> 2.473)"
       }
@@ -784,8 +791,8 @@
       "targets": "frontSpringRate, rearSpringRate",
       "effort": "Low effort (30 min in garage)",
       "expected_sigma_reduction": {
-        "roll_deg_per_g": "-12.0% \u03c3 (0.534 -> 0.470)",
-        "pitch_deg_per_g": "-39.8% \u03c3 (0.342 -> 0.206)",
+        "roll_deg_per_g": "-12.0% \u03c3 (0.532 -> 0.468)",
+        "pitch_deg_per_g": "-39.9% \u03c3 (0.341 -> 0.205)",
         "front_bounce_freq_hz": "-63.4% \u03c3 (0.134 -> 0.049)",
         "rear_bounce_freq_hz": "-59.4% \u03c3 (0.155 -> 0.063)"
       }
@@ -805,7 +812,7 @@
       "effort": "Medium effort (closed pad / autocross)",
       "expected_sigma_reduction": {
         "stop_60_to_0_m": "-72.9% \u03c3 (4.181 -> 1.131)",
-        "roll_deg_per_g": "-21.5% \u03c3 (0.534 -> 0.419)"
+        "roll_deg_per_g": "-21.4% \u03c3 (0.532 -> 0.418)"
       }
     },
     {
@@ -813,8 +820,8 @@
       "targets": "cgHeightM, mass/accel residuals, damping, yawInertia, torque",
       "effort": "Medium-High effort (bench MED9.1 first)",
       "expected_sigma_reduction": {
-        "roll_deg_per_g": "-56.0% \u03c3 (0.534 -> 0.235)",
-        "pitch_deg_per_g": "-61.1% \u03c3 (0.342 -> 0.133)",
+        "roll_deg_per_g": "-55.8% \u03c3 (0.532 -> 0.235)",
+        "pitch_deg_per_g": "-61.0% \u03c3 (0.341 -> 0.133)",
         "peak_2nd_gear_accel_g": "-39.2% \u03c3 (0.051 -> 0.031)"
       }
     },

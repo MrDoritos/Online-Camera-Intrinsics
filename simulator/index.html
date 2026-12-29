@@ -10,8 +10,8 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="theme-color" content="#0b0e14" />
     <title>Mk5 GLI (2.0T FSI BPY Tuned) — 3D Simulation</title>
-    <script type="module" crossorigin src="./assets/index-BlwAFsKq.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-LTNNi_o1.css">
+    <script type="module" crossorigin src="./assets/index-BDolXQw8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CrFKfwXk.css">
   </head>
   <body>
     <canvas id="sim-canvas"></canvas>
@@ -31,9 +31,6 @@
         <div class="hud-panel">
           <div class="panel-header">
             <span class="badge-brand">MK5 GLI · FSI BPY</span>
-            <button type="button" class="mode-toggle-btn" id="btn-mode-toggle" title="Toggle Drive / Real Log Replay (T)">
-              DRIVE MODE
-            </button>
             <button type="button" class="track-toggle-btn" id="btn-track-toggle" title="Switch Track (L)">
               PROVING GROUND
             </button>
@@ -129,6 +126,7 @@
           <summary>Tuning · Friction, DSG &amp; Engine</summary>
           <div class="tuning-body">
             <div class="tuning-toolbar">
+              <button type="button" class="chip-btn help-btn" id="btn-open-tuning-screen" title="Open Full Tuning Screen (U)">Tuning Studio</button>
               <button type="button" class="chip-btn help-btn" id="btn-param-help">? Help</button>
               <button type="button" class="chip-btn" id="btn-cfg-save">Save</button>
               <button type="button" class="chip-btn" id="btn-cfg-export">Export</button>
@@ -412,6 +410,9 @@
               <input type="range" id="tune-cabin-fov" min="45" max="110" step="1" value="68" />
               <output id="val-cabin-fov">68°</output>
             </label>
+            <label class="toggle-check" style="margin-top: 2px;">
+              <input type="checkbox" id="chk-invert-look" /> Invert Camera Look (X &amp; Y)
+            </label>
 
             <div class="tuning-section-label">Engine Animation</div>
             <div class="chip-row" id="engine-anim-modes">
@@ -431,8 +432,7 @@
             <div><kbd>Shift</kbd>+<kbd>MMB</kbd> / <kbd>RMB</kbd></div><span>Pan Target</span>
             <div><kbd>Scroll</kbd> / <kbd>V</kbd></div><span>Zoom / Reset Cam</span>
             <div><kbd>L</kbd></div><span>Switch Track</span>
-            <div><kbd>T</kbd></div><span>Drive / Real Replay</span>
-            <div><kbd>Space</kbd></div><span>Handbrake / Play-Pause</span>
+            <div><kbd>Space</kbd></div><span>Handbrake</span>
             <div><kbd>Q</kbd> / <kbd>E</kbd></div><span>Shift Down / Up</span>
             <div><kbd>M</kbd></div><span>Auto / Manual</span>
             <div><kbd>C</kbd></div><span>Camera View</span>
@@ -445,22 +445,6 @@
             <div><kbd>R</kbd></div><span>Reset Car</span>
           </div>
         </details>
-      </div>
-
-      <!-- Replay controls (shown only in Real Log Replay mode) -->
-      <div class="replay-bar hidden" id="replay-bar">
-        <div class="replay-row">
-          <button type="button" class="replay-btn primary" id="replay-play-btn">PAUSE</button>
-          <span class="replay-time" id="replay-time">00:00 / 20:20</span>
-          <input type="range" id="replay-scrubber" min="0" max="1220" step="0.1" value="0" />
-          <div class="replay-speeds">
-            <button type="button" class="speed-btn" data-speed="0.5">0.5×</button>
-            <button type="button" class="speed-btn active" data-speed="1">1×</button>
-            <button type="button" class="speed-btn" data-speed="2">2×</button>
-            <button type="button" class="speed-btn" data-speed="4">4×</button>
-          </div>
-        </div>
-        <div class="replay-bookmarks" id="replay-bookmarks"></div>
       </div>
 
       <div class="hud-bottom-right">
@@ -614,6 +598,9 @@
         <div id="param-help-list" class="help-list"></div>
       </div>
     </div>
+
+    <!-- Full Tuning Studio Modal -->
+    <div id="tuning-screen-modal" class="ts-modal hidden" role="dialog" aria-modal="true" aria-label="Tuning Studio"></div>
 
   </body>
 </html>

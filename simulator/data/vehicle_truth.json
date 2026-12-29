@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-28T01:05:34Z",
+  "generated_utc": "2026-12-29T06:06:01Z",
   "generator": "simulation/tools/fit_vehicle_truth.py",
   "vehicle": "Mk5 VW Jetta GLI 2.0T FSI (BPY Tuned)",
   "active_tire_profile": "continental_sportcontact_225_45r17",
@@ -34,7 +34,7 @@
         "notes": "Mk5 Jetta GLI factory wheelbase locked during export."
       },
       "frontTrackM": {
-        "value": 1.4968,
+        "value": 1.49679,
         "sigma": 0.00929,
         "unit": "m",
         "scope": "geometry",
@@ -48,12 +48,13 @@
         "shrinkage_pct": 38.1,
         "sources": [
           "GLI_Model7.blend",
-          "viofo_a329s_2026_1127_113506"
+          "viofo_a329s_2026_1127_113506",
+          "viofo_a329s_2026_1116_164519"
         ],
         "notes": "Front track center-to-center; Classix ET54 + GLI Model7.blend tightens."
       },
       "rearTrackM": {
-        "value": 1.4968,
+        "value": 1.49679,
         "sigma": 0.00929,
         "unit": "m",
         "scope": "geometry",
@@ -67,27 +68,29 @@
         "shrinkage_pct": 38.1,
         "sources": [
           "GLI_Model7.blend",
-          "viofo_a329s_2026_1127_113506"
+          "viofo_a329s_2026_1127_113506",
+          "viofo_a329s_2026_1116_164519"
         ],
         "notes": "Rear track center-to-center; Classix ET54 + GLI Model7.blend tightens."
       }
     },
     "chassis": {
       "massKg": {
-        "value": 1542.52,
-        "sigma": 54.94,
+        "value": 1542.61,
+        "sigma": 54.89,
         "unit": "kg",
         "scope": "chassis",
         "tier": "prior_estimate",
         "prior_mean": 1540.0,
         "prior_sigma": 55.0,
         "ci95": [
-          1434.83,
-          1650.21
+          1435.02,
+          1650.2
         ],
-        "shrinkage_pct": 0.1,
+        "shrinkage_pct": 0.2,
         "sources": [
-          "viofo_a329s_2026_1127_113506"
+          "viofo_a329s_2026_1127_113506",
+          "viofo_a329s_2026_1116_164519"
         ],
         "notes": "Curb ~1465 kg + driver + half tank; CAT scale shrinks to \u00b15 kg."
       },
@@ -110,92 +113,97 @@
         "notes": "Typical Mk5 GLI 6MT FWD distribution; CAT axle weights shrink to \u00b10.005."
       },
       "cgHeightM": {
-        "value": 0.50516,
-        "sigma": 0.04471,
+        "value": 0.50534,
+        "sigma": 0.04444,
         "unit": "m",
         "scope": "chassis",
         "tier": "prior_estimate",
         "prior_mean": 0.5,
         "prior_sigma": 0.045,
         "ci95": [
-          0.41753,
-          0.59279
+          0.41824,
+          0.59244
         ],
-        "shrinkage_pct": 0.6,
+        "shrinkage_pct": 1.2,
         "sources": [
-          "viofo_a329s_2026_1127_113506"
+          "viofo_a329s_2026_1127_113506",
+          "viofo_a329s_2026_1116_164519"
         ],
         "notes": "Largest unmeasured driver of roll & pitch gradient; tighten via IMU + spring rates."
       },
       "frontSpringRate": {
-        "value": 35538.88,
-        "sigma": 6484.17,
+        "value": 35522.54,
+        "sigma": 6469.48,
         "unit": "N/m",
         "scope": "chassis",
         "tier": "prior_estimate",
         "prior_mean": 36000.0,
         "prior_sigma": 6500.0,
         "ci95": [
-          22829.91,
-          48247.86
+          22842.35,
+          48202.72
         ],
-        "shrinkage_pct": 0.2,
+        "shrinkage_pct": 0.5,
         "sources": [
-          "viofo_a329s_2026_1127_113506"
+          "viofo_a329s_2026_1127_113506",
+          "viofo_a329s_2026_1116_164519"
         ],
         "notes": "Effective front corner wheel rate; ballast fender-to-hub test shrinks to \u00b11800 N/m."
       },
       "rearSpringRate": {
-        "value": 29669.96,
-        "sigma": 5490.44,
+        "value": 29658.26,
+        "sigma": 5481.57,
         "unit": "N/m",
         "scope": "chassis",
         "tier": "prior_estimate",
         "prior_mean": 30000.0,
         "prior_sigma": 5500.0,
         "ci95": [
-          18908.7,
-          40431.22
+          18914.39,
+          40402.14
         ],
-        "shrinkage_pct": 0.2,
+        "shrinkage_pct": 0.3,
         "sources": [
-          "viofo_a329s_2026_1127_113506"
+          "viofo_a329s_2026_1127_113506",
+          "viofo_a329s_2026_1116_164519"
         ],
         "notes": "Effective rear corner wheel rate; ballast trunk test shrinks to \u00b11500 N/m."
       },
       "frontAntiRollStiffness": {
-        "value": 15557.53,
-        "sigma": 4478.78,
+        "value": 15541.81,
+        "sigma": 4459.08,
         "unit": "N/m",
         "scope": "chassis",
         "tier": "prior_estimate",
         "prior_mean": 16000.0,
         "prior_sigma": 4500.0,
         "ci95": [
-          6779.11,
-          24335.94
+          6802.02,
+          24281.6
         ],
-        "shrinkage_pct": 0.5,
+        "shrinkage_pct": 0.9,
         "sources": [
-          "viofo_a329s_2026_1127_113506"
+          "viofo_a329s_2026_1127_113506",
+          "viofo_a329s_2026_1116_164519"
         ],
         "notes": "Equivalent differential front wheel stiffness; tighten via steady-state skidpad roll."
       },
       "rearAntiRollStiffness": {
-        "value": 10732.56,
-        "sigma": 3490.1,
+        "value": 10723.07,
+        "sigma": 3480.91,
         "unit": "N/m",
         "scope": "chassis",
         "tier": "prior_estimate",
         "prior_mean": 11000.0,
         "prior_sigma": 3500.0,
         "ci95": [
-          3891.97,
-          17573.15
+          3900.5,
+          17545.65
         ],
-        "shrinkage_pct": 0.3,
+        "shrinkage_pct": 0.5,
         "sources": [
-          "viofo_a329s_2026_1127_113506"
+          "viofo_a329s_2026_1127_113506",
+          "viofo_a329s_2026_1116_164519"
         ],
         "notes": "Equivalent differential rear wheel stiffness; tighten via skidpad understeer balance."
       },
@@ -481,7 +489,7 @@
       "tire_spec": "225/45R17",
       "tire_model": "Continental SportContact",
       "unloaded_radius_m": 0.31715,
-      "mesh_radius_m": 0.3089,
+      "mesh_radius_m": 0.3083,
       "params": {
         "wheelRadiusM": {
           "value": 0.31169,
@@ -542,23 +550,35 @@
     }
   },
   "diagnostics": {
-    "observation_count_total": 22,
-    "observation_count_active": 21,
-    "observation_count_excluded": 1,
+    "observation_count_total": 28,
+    "observation_count_active": 24,
+    "observation_count_excluded": 4,
     "solver_status": "converged",
     "solver_message": "`ftol` termination condition is satisfied.",
     "nfev": 10,
     "loss": "soft_l1",
     "f_scale": 1.5,
     "outlier_z_threshold": 2.5,
-    "chi2_obs": 7.227,
-    "dof": 21,
-    "chi2_reduced": 0.344,
+    "chi2_obs": 3.949,
+    "dof": 24,
+    "chi2_reduced": 0.165,
     "outliers": [],
     "skipped": [
       {
         "id": "vcds_02q_g1_krpm_per_ms",
         "reason": "clutch_slip_launch_skew"
+      },
+      {
+        "id": "dashcam_2026_1127_113506_turn1_roll",
+        "reason": "superseded_by_decoupled_cv_v2"
+      },
+      {
+        "id": "dashcam_2026_1127_113506_turn2_roll",
+        "reason": "superseded_by_decoupled_cv_v2"
+      },
+      {
+        "id": "dashcam_2026_1127_113506_turn3_roll",
+        "reason": "superseded_by_decoupled_cv_v2"
       }
     ],
     "top_correlations": [],
@@ -577,7 +597,7 @@
         "id": "blend_model7_front_track",
         "kind": "direct_param",
         "observed": 1.4916,
-        "predicted": 1.4968,
+        "predicted": 1.49679,
         "sigma": 0.009,
         "z": 0.577,
         "robust_weight": 0.933,
@@ -587,7 +607,7 @@
         "id": "blend_model7_rear_track",
         "kind": "direct_param",
         "observed": 1.4916,
-        "predicted": 1.4968,
+        "predicted": 1.49679,
         "sigma": 0.009,
         "z": 0.577,
         "robust_weight": 0.933,
@@ -744,33 +764,63 @@
         "outlier": false
       },
       {
-        "id": "dashcam_2026_1127_113506_turn1_roll",
+        "id": "dashcam_2026_1127_113506_turn1_v2_roll",
         "kind": "roll_gradient_deg_per_g",
-        "observed": 11.388,
-        "predicted": 3.31821,
+        "observed": 6.92,
+        "predicted": 3.32179,
         "sigma": 3.722,
-        "z": -2.168,
-        "robust_weight": 0.569,
+        "z": -0.967,
+        "robust_weight": 0.841,
         "outlier": false
       },
       {
-        "id": "dashcam_2026_1127_113506_turn2_roll",
+        "id": "dashcam_2026_1127_113506_turn2_v2_roll",
         "kind": "roll_gradient_deg_per_g",
-        "observed": 2.684,
-        "predicted": 3.31821,
+        "observed": 3.346,
+        "predicted": 3.32179,
         "sigma": 3.219,
-        "z": 0.197,
-        "robust_weight": 0.991,
+        "z": -0.008,
+        "robust_weight": 1.0,
         "outlier": false
       },
       {
-        "id": "dashcam_2026_1127_113506_turn3_roll",
+        "id": "dashcam_2026_1127_113506_turn3_v2_roll",
         "kind": "roll_gradient_deg_per_g",
-        "observed": 4.009,
-        "predicted": 3.31821,
+        "observed": 3.899,
+        "predicted": 3.32179,
         "sigma": 2.416,
-        "z": -0.286,
-        "robust_weight": 0.982,
+        "z": -0.239,
+        "robust_weight": 0.988,
+        "outlier": false
+      },
+      {
+        "id": "dashcam_2026_1116_164519_turn3_roll",
+        "kind": "roll_gradient_deg_per_g",
+        "observed": 4.28,
+        "predicted": 3.32179,
+        "sigma": 3.656,
+        "z": -0.262,
+        "robust_weight": 0.985,
+        "outlier": false
+      },
+      {
+        "id": "dashcam_2026_1116_164519_turn4_roll",
+        "kind": "roll_gradient_deg_per_g",
+        "observed": 1.968,
+        "predicted": 3.32179,
+        "sigma": 4.448,
+        "z": 0.304,
+        "robust_weight": 0.98,
+        "outlier": false
+      },
+      {
+        "id": "dashcam_2026_1116_164519_turn5_roll",
+        "kind": "roll_gradient_deg_per_g",
+        "observed": 7.935,
+        "predicted": 3.32179,
+        "sigma": 7.384,
+        "z": -0.625,
+        "robust_weight": 0.923,
         "outlier": false
       }
     ]
